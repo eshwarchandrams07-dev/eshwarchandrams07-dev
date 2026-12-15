@@ -5,7 +5,7 @@ from __future__ import annotations
 import random
 from pathlib import Path
 
-from crt_theme import CANVAS_COLORS, FONT_MONO, PALETTE, WIDTH, crt_overlay, crt_shell, esc
+from crt_theme import FONT_MONO, PALETTE, WIDTH, crt_overlay, crt_shell, esc
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "assets"
@@ -193,27 +193,13 @@ def build_hero_svg() -> str:
 
   <line x1="38" y1="134" x2="572" y2="134" stroke="{PALETTE['border']}" stroke-dasharray="4 4"/>
   <text x="38" y="158" class="mono" font-size="13" fill="{PALETTE['white']}">$ cat ./motd.txt</text>
-  <text x="38" y="182" class="mono" font-size="12.5" fill="{PALETTE['amber']}">&gt; Welcome to my live GitHub playground — paint the matrix below,</text>
-  <text x="38" y="202" class="mono" font-size="12.5" fill="{PALETTE['amber']}">&gt; inspect real-time telemetry, or watch the commit snake roam.</text>
+  <text x="38" y="182" class="mono" font-size="12.5" fill="{PALETTE['amber']}">&gt; Exploring systems, building tools &amp; shipping code on GitHub.</text>
+  <text x="38" y="202" class="mono" font-size="12.5" fill="{PALETTE['amber']}">&gt; Live repository telemetry and contribution snake below.</text>
   <text x="38" y="228" class="mono" font-size="13" font-weight="700" fill="{PALETTE['phosphor']}">eshwar@github:~$</text>
-  <text x="176" y="228" class="mono" font-size="13" fill="{PALETTE['white']}">./playground --interactive --crt</text>
-  <rect x="442" y="216" width="9" height="15" fill="{PALETTE['phosphor']}" class="hero-cursor"/>
+  <text x="176" y="228" class="mono" font-size="13" fill="{PALETTE['white']}">./crt_os --matrix --telemetry --snake</text>
+  <rect x="482" y="216" width="9" height="15" fill="{PALETTE['phosphor']}" class="hero-cursor"/>
 {overlay}"""
     return shell + body
-
-
-def build_palette_button_svg(name: str, hex_color: str, label: str) -> str:
-    """Build a crisp CRT mechanical keycap button SVG for a canvas color."""
-    w, h = 98, 30
-    stroke = PALETTE["border"] if name != "void" else "#30363d"
-    swatch_stroke = "#484f58" if name == "void" else hex_color
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(label)}">
-  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="6" fill="{PALETTE['bg_panel']}" stroke="{stroke}"/>
-  <rect x="1" y="1" width="{w - 2}" height="{h - 4}" rx="5" fill="{PALETTE['bg_screen']}"/>
-  <rect x="9" y="8" width="12" height="12" rx="2.5" fill="{hex_color}" stroke="{swatch_stroke}" stroke-width="1"/>
-  <text x="27" y="18" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{PALETTE['white']}">{esc(label)}</text>
-</svg>
-"""
 
 
 def build_snake_placeholder_svg(dark: bool) -> str:
@@ -283,10 +269,6 @@ def main() -> None:
     force_snake = "--force-snake" in sys.argv
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     (ASSETS_DIR / "hero-terminal.svg").write_text(build_hero_svg(), encoding="utf-8")
-
-    for name, meta in CANVAS_COLORS.items():
-        svg = build_palette_button_svg(name, meta["hex"], meta["label"])
-        (ASSETS_DIR / f"btn-{name}.svg").write_text(svg, encoding="utf-8")
 
     dark_snake = ASSETS_DIR / "snake-dark.svg"
     light_snake = ASSETS_DIR / "snake-light.svg"

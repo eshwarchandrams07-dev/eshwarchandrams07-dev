@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="98" height="30" viewBox="0 0 98 30" role="img" aria-label="MAGENTA">
-  <rect x="0.5" y="0.5" width="97" height="29" rx="6" fill="#111822" stroke="#1f2a38"/>
-  <rect x="1" y="1" width="96" height="26" rx="5" fill="#0c1118"/>
-  <rect x="9" y="8" width="12" height="12" rx="2.5" fill="#ff2a85" stroke="#ff2a85" stroke-width="1"/>
-  <text x="27" y="18" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#e6edf3">MAGENTA</text>
-</svg>

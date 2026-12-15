@@ -29,17 +29,6 @@ FONT_MONO = (
     "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
 )
 
-CANVAS_COLORS: dict[str, dict[str, str]] = {
-    "phosphor": {"hex": "#00ff88", "label": "PHOSPHOR"},
-    "cyan": {"hex": "#00e5ff", "label": "CYAN"},
-    "amber": {"hex": "#ffb000", "label": "AMBER"},
-    "magenta": {"hex": "#ff2a85", "label": "MAGENTA"},
-    "crimson": {"hex": "#ff4d4d", "label": "CRIMSON"},
-    "cobalt": {"hex": "#3b82f6", "label": "COBALT"},
-    "white": {"hex": "#e6edf3", "label": "WHITE"},
-    "void": {"hex": "#161b22", "label": "VOID"},
-}
-
 
 def esc(value: object) -> str:
     """Escape text safely for XML/SVG attribute and text nodes."""
