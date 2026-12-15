@@ -1,0 +1,31 @@
+name: "Paint Pixel on CRT Matrix"
+description: "Paint up to 3 pixels on Eshwar's 16x8 interactive GitHub README canvas"
+title: "paint: "
+labels: ["pixel-canvas"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### CRT_OS // PIXEL MATRIX (`A0` – `P7`)
+        Submit this issue to paint on the live **16x8** canvas in `README.md`.
+        A GitHub Action will update the SVG and close this issue automatically in ~15 seconds.
+
+        - **Palette names:** `phosphor`, `cyan`, `amber`, `magenta`, `crimson`, `cobalt`, `white`, `void` (erase)
+        - **Custom hex:** any `#RRGGBB` value (e.g. `#ff6b6b`)
+        - **Multi-pixel:** up to 3 coordinates per issue (e.g. `H4, H5, I4`) or pairs in the title like `paint: H4=cyan I4=amber`
+  - type: input
+    id: coords
+    attributes:
+      label: Coordinate(s)
+      description: "Target cell(s) from A0 to P7 (comma or space separated, max 3)."
+      placeholder: "H4 or H4, H5, I4"
+    validations:
+      required: true
+  - type: input
+    id: color
+    attributes:
+      label: Color
+      description: "Color name (phosphor, cyan, amber, magenta, crimson, cobalt, white, void) or #RRGGBB hex."
+      placeholder: "phosphor"
+    validations:
+      required: false

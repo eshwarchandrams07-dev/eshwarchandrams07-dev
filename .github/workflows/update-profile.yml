@@ -1,0 +1,59 @@
+name: Update Telemetry & Snake
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/update-profile.yml"
+      - "scripts/update_stats.py"
+      - "README.md"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: main-repo-writer
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Update self-hosted telemetry SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+        run: python3 scripts/update_stats.py
+
+      - name: Generate contribution snake SVGs
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/snake-light.svg?palette=github-light&color_snake=#16a34a
+            assets/snake-dark.svg?palette=github-dark&color_snake=#00ff88
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit and push updated SVGs
+        env:
+          TARGET_BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/stats-terminal.svg assets/snake-light.svg assets/snake-dark.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(telemetry): update stats and contribution snake [skip ci]"
+            git pull --rebase origin "${TARGET_BRANCH}"
+            git push origin "${TARGET_BRANCH}"
+          fi
