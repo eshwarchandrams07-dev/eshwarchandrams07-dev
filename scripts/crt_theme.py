@@ -46,7 +46,7 @@ def esc(value: object) -> str:
     return html.escape(str(value), quote=True)
 
 
-def crt_defs(prefix: str) -> str:
+def crt_defs(prefix: str, extra_defs: str = "", extra_css: str = "") -> str:
     """Return shared CRT SVG defs (scanlines, glow filter, keyframe CSS)."""
     return f"""  <defs>
     <pattern id="{prefix}-scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
@@ -67,7 +67,7 @@ def crt_defs(prefix: str) -> str:
       <stop offset="50%" stop-color="{PALETTE['phosphor']}" stop-opacity="0.05"/>
       <stop offset="100%" stop-color="{PALETTE['phosphor']}" stop-opacity="0"/>
     </linearGradient>
-    <style>
+{extra_defs}    <style>
       .mono {{ font-family: {FONT_MONO}; }}
       @keyframes {prefix}-blink {{
         0%, 49% {{ opacity: 1; }}
@@ -84,7 +84,7 @@ def crt_defs(prefix: str) -> str:
       .{prefix}-cursor {{ animation: {prefix}-blink 1.05s steps(1, end) infinite; }}
       .{prefix}-pulse {{ animation: {prefix}-pulse 2.2s ease-in-out infinite; }}
       .{prefix}-beam {{ animation: {prefix}-scan 7s linear infinite; }}
-    </style>
+{extra_css}    </style>
   </defs>"""
 
 
@@ -95,12 +95,14 @@ def crt_shell(
     title: str,
     status_text: str,
     status_color: str = PALETTE["phosphor"],
+    extra_defs: str = "",
+    extra_css: str = "",
 ) -> str:
     """Return opening SVG elements for a Retro CRT OS window frame."""
     text_x = width - 18
     dot_x = text_x - int(len(status_text) * 6.7) - 10
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{esc(title)}">
-{crt_defs(prefix)}
+{crt_defs(prefix, extra_defs=extra_defs, extra_css=extra_css)}
   <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="12" fill="{PALETTE['bg_screen']}" stroke="{PALETTE['border']}"/>
   <rect x="1" y="36" width="{width - 2}" height="{height - 37}" rx="10" fill="url(#{prefix}-grid)"/>
   <path d="M 1 12 A 11 11 0 0 1 12 1 L {width - 12} 1 A 11 11 0 0 1 {width - 1} 12 L {width - 1} 36 L 1 36 Z" fill="{PALETTE['bg_panel']}"/>

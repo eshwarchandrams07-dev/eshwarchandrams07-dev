@@ -1,4 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="172" viewBox="0 0 840 172" role="img" aria-label="Contribution Snake">
+  <defs>
+    <style>
+      @keyframes snake-glide {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(468px); }
+      }
+      .snake-mover { animation: snake-glide 6s ease-in-out infinite; }
+    </style>
+  </defs>
   <rect x="0.5" y="0.5" width="839" height="171" rx="12" fill="#0c1118" stroke="#1f2a38"/>
   <path d="M 1 12 A 11 11 0 0 1 12 1 L 828 1 A 11 11 0 0 1 839 12 L 839 34 L 1 34 Z" fill="#111822"/>
   <line x1="1" y1="34" x2="839" y2="34" stroke="#1f2a38"/>
@@ -99,9 +108,9 @@
   <rect x="186" y="86" width="13" height="13" rx="2.5" fill="#161b22"/>
   <rect x="204" y="86" width="13" height="13" rx="2.5" fill="#161b22"/>
   <rect x="222" y="86" width="13" height="13" rx="2.5" fill="#161b22"/>
-  <rect x="240" y="86" width="13" height="13" rx="2.5" fill="#26a641"/>
-  <rect x="258" y="86" width="13" height="13" rx="2.5" fill="#26a641"/>
-  <rect x="276" y="86" width="13" height="13" rx="2.5" fill="#00ff88"/>
+  <rect x="240" y="86" width="13" height="13" rx="2.5" fill="#161b22"/>
+  <rect x="258" y="86" width="13" height="13" rx="2.5" fill="#161b22"/>
+  <rect x="276" y="86" width="13" height="13" rx="2.5" fill="#161b22"/>
   <rect x="294" y="86" width="13" height="13" rx="2.5" fill="#161b22"/>
   <rect x="312" y="86" width="13" height="13" rx="2.5" fill="#161b22"/>
   <rect x="330" y="86" width="13" height="13" rx="2.5" fill="#161b22"/>
@@ -138,10 +147,10 @@
   <rect x="132" y="104" width="13" height="13" rx="2.5" fill="#161b22"/>
   <rect x="150" y="104" width="13" height="13" rx="2.5" fill="#161b22"/>
   <rect x="168" y="104" width="13" height="13" rx="2.5" fill="#161b22"/>
-  <rect x="186" y="104" width="13" height="13" rx="2.5" fill="#26a641"/>
-  <rect x="204" y="104" width="13" height="13" rx="2.5" fill="#26a641"/>
-  <rect x="222" y="104" width="13" height="13" rx="2.5" fill="#26a641"/>
-  <rect x="240" y="104" width="13" height="13" rx="2.5" fill="#26a641"/>
+  <rect x="186" y="104" width="13" height="13" rx="2.5" fill="#161b22"/>
+  <rect x="204" y="104" width="13" height="13" rx="2.5" fill="#161b22"/>
+  <rect x="222" y="104" width="13" height="13" rx="2.5" fill="#161b22"/>
+  <rect x="240" y="104" width="13" height="13" rx="2.5" fill="#161b22"/>
   <rect x="258" y="104" width="13" height="13" rx="2.5" fill="#161b22"/>
   <rect x="276" y="104" width="13" height="13" rx="2.5" fill="#161b22"/>
   <rect x="294" y="104" width="13" height="13" rx="2.5" fill="#161b22"/>
@@ -298,6 +307,15 @@
   <rect x="744" y="158" width="13" height="13" rx="2.5" fill="#161b22"/>
   <rect x="762" y="158" width="13" height="13" rx="2.5" fill="#161b22"/>
   <rect x="780" y="158" width="13" height="13" rx="2.5" fill="#161b22"/>
+  <g class="snake-mover">
+    <rect x="96" y="86" width="13" height="13" rx="2.5" fill="#26a641"/>
+    <rect x="114" y="86" width="13" height="13" rx="2.5" fill="#26a641"/>
+    <rect x="132" y="86" width="13" height="13" rx="2.5" fill="#26a641"/>
+    <rect x="150" y="86" width="13" height="13" rx="2.5" fill="#26a641"/>
+    <rect x="168" y="86" width="13" height="13" rx="2.5" fill="#26a641"/>
+    <rect x="186" y="86" width="13" height="13" rx="2.5" fill="#26a641"/>
+    <rect x="204" y="86" width="13" height="13" rx="2.5" fill="#00ff88"/>
+  </g>
   <rect x="172" y="132" width="496" height="24" rx="6" fill="#111822" stroke="#1f2a38"/>
-  <text x="420" y="148" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#e6edf3">Push to GitHub or trigger "Update Telemetry &amp; Snake" to generate live graph</text>
+  <text x="420" y="148" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#e6edf3">Push this update to sync "Update Telemetry &amp; Snake" with live commits</text>
 </svg>

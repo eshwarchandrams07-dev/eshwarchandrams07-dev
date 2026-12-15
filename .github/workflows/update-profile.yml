@@ -25,8 +25,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
+          ref: ${{ github.ref_name }}
           fetch-depth: 1
 
       - name: Update self-hosted telemetry SVG
@@ -40,8 +41,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            assets/snake-light.svg?palette=github-light&color_snake=#16a34a
-            assets/snake-dark.svg?palette=github-dark&color_snake=#00ff88
+            assets/snake-light.svg?palette=github-light&color_snake=%2316a34a
+            assets/snake-dark.svg?palette=github-dark&color_snake=%2300ff88
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -55,5 +56,5 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "chore(telemetry): update stats and contribution snake [skip ci]"
             git pull --rebase origin "${TARGET_BRANCH}"
-            git push origin "${TARGET_BRANCH}"
+            git push origin "HEAD:${TARGET_BRANCH}"
           fi
