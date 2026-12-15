@@ -1,0 +1,28 @@
+{
+  "identity": {
+    "user": "Eshwar",
+    "handle": "eshwarchandrams07-dev",
+    "role": "Developer // Builder",
+    "location": "Earth / Terminal"
+  },
+  "currently": {
+    "building": "Cool projects & interactive tools",
+    "learning": "Systems, AI & creative engineering",
+    "focus": "High-craft developer tooling",
+    "status": "ONLINE // SHIPPING"
+  },
+  "stack": {
+    "languages": ["TypeScript", "Python", "Go"],
+    "tools": ["Git", "Docker", "Terminal"],
+    "editor": "Neovim (LazyVim)",
+    "lsp": ["tsserver", "pyright", "gopls"]
+  },
+  "ask_me": {
+    "topics": [
+      "Code & system architecture",
+      "Interactive CLI & web tools",
+      "AI engineering & side quests"
+    ],
+    "github": "@eshwarchandrams07-dev"
+  }
+}

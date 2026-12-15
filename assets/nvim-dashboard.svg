@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="428" viewBox="0 0 860 428" role="img" aria-label="Neovim Dashboard — eshwarchandrams07-dev">
+  <defs>
+    <filter id="nvim-glow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="wave-clip">
+      <rect x="446" y="328" width="376" height="48"/>
+    </clipPath>
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      @keyframes nvim-blink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes wave-scroll-a {
+        0% { transform: translateX(0px); }
+        100% { transform: translateX(-376px); }
+      }
+      @keyframes wave-scroll-b {
+        0% { transform: translateX(-376px); }
+        100% { transform: translateX(0px); }
+      }
+      .nvim-cursor { animation: nvim-blink 1s steps(1, end) infinite; }
+      .wave-a { animation: wave-scroll-a 5.5s linear infinite; }
+      .wave-b { animation: wave-scroll-b 4.4s linear infinite; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="859" height="427" rx="10" fill="#1a1b26" stroke="#292e42"/>
+  <path d="M 1 10 A 9 9 0 0 1 10 1 L 850 1 A 9 9 0 0 1 859 10 L 859 35 L 1 35 Z" fill="#16161e"/>
+  <line x1="1" y1="35" x2="859" y2="35" stroke="#292e42"/>
+  <rect x="1" y="1" width="124" height="34" fill="#1a1b26"/>
+  <rect x="1" y="1" width="124" height="2.5" fill="#7aa2f7"/>
+  <circle cx="17" cy="18" r="3.5" fill="#7aa2f7"/>
+  <text x="29" y="22" class="mono" font-size="11.5" fill="#c0caf5">identity.lua</text>
+  <line x1="125" y1="1" x2="125" y2="35" stroke="#292e42"/>
+  <circle cx="141" cy="18" r="3.5" fill="#9ece6a"/>
+  <text x="153" y="22" class="mono" font-size="11.5" fill="#565f89">currently.lua</text>
+  <line x1="255" y1="1" x2="255" y2="35" stroke="#292e42"/>
+  <circle cx="271" cy="18" r="3.5" fill="#bb9af7"/>
+  <text x="283" y="22" class="mono" font-size="11.5" fill="#565f89">stack.lua</text>
+  <line x1="363" y1="1" x2="363" y2="35" stroke="#292e42"/>
+  <circle cx="379" cy="18" r="3.5" fill="#ff9e64"/>
+  <text x="391" y="22" class="mono" font-size="11.5" fill="#565f89">telemetry.sh</text>
+  <line x1="485" y1="1" x2="485" y2="35" stroke="#292e42"/>
+  <text x="618" y="22" text-anchor="end" class="mono" font-size="11" fill="#9ece6a">+12 ~3 -0</text>
+  <text x="846" y="22" text-anchor="end" class="mono" font-size="11" fill="#7aa2f7">LazyVim // eshwarchandrams07-dev</text>
+  <rect x="22" y="52" width="388" height="154" rx="8" fill="#16161e" stroke="#292e42"/>
+  <g filter="url(#nvim-glow)">
+    <text x="40" y="75" class="mono" font-size="10.2" font-weight="700" fill="#7aa2f7">███████╗███████╗██╗  ██╗██╗    ██╗ █████╗ ██████╗ </text>
+    <text x="40" y="89" class="mono" font-size="10.2" font-weight="700" fill="#7aa2f7">██╔════╝██╔════╝██║  ██║██║    ██║██╔══██╗██╔══██╗</text>
+    <text x="40" y="103" class="mono" font-size="10.2" font-weight="700" fill="#7aa2f7">█████╗  ███████╗███████║██║ █╗ ██║███████║██████╔╝</text>
+    <text x="40" y="117" class="mono" font-size="10.2" font-weight="700" fill="#7aa2f7">██╔══╝  ╚════██║██╔══██║██║███╗██║██╔══██║██╔══██╗</text>
+    <text x="40" y="131" class="mono" font-size="10.2" font-weight="700" fill="#7aa2f7">███████╗███████║██║  ██║╚███╔███╔╝██║  ██║██║  ██║</text>
+    <text x="40" y="145" class="mono" font-size="10.2" font-weight="700" fill="#7aa2f7">╚══════╝╚══════╝╚═╝  ╚═╝ ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝  ╚═╝</text>
+  </g>
+  <text x="40" y="186" class="mono" font-size="11.5" fill="#9ece6a">:Telescope</text>
+  <text x="116" y="186" class="mono" font-size="11.5" fill="#c0caf5">find_files --profile=eshwar</text>
+  <rect x="306" y="175" width="7" height="13" fill="#7aa2f7" class="nvim-cursor"/>
+  <rect x="22" y="216" width="388" height="29" rx="6" fill="#24283b" stroke="#7aa2f7"/>
+  <text x="36" y="235" class="mono" font-size="12" fill="#7dcfff">&#9670;</text>
+  <text x="52" y="235" class="mono" font-size="12" fill="#ffffff">Identity &amp; Role</text>
+  <rect x="368" y="222" width="30" height="17" rx="4" fill="#ff9e64" fill-opacity="0.12"/>
+  <text x="383" y="234" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#ff9e64">[a]</text>
+  <rect x="22" y="250" width="388" height="29" rx="6" fill="#16161e" stroke="#292e42"/>
+  <text x="36" y="269" class="mono" font-size="12" fill="#7dcfff">&#9670;</text>
+  <text x="52" y="269" class="mono" font-size="12" fill="#a9b1d6">Currently Building</text>
+  <rect x="368" y="256" width="30" height="17" rx="4" fill="#ff9e64" fill-opacity="0.12"/>
+  <text x="383" y="268" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#ff9e64">[b]</text>
+  <rect x="22" y="284" width="388" height="29" rx="6" fill="#16161e" stroke="#292e42"/>
+  <text x="36" y="303" class="mono" font-size="12" fill="#7dcfff">&#9670;</text>
+  <text x="52" y="303" class="mono" font-size="12" fill="#a9b1d6">Languages &amp; Tools</text>
+  <rect x="368" y="290" width="30" height="17" rx="4" fill="#ff9e64" fill-opacity="0.12"/>
+  <text x="383" y="302" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#ff9e64">[s]</text>
+  <rect x="22" y="318" width="388" height="29" rx="6" fill="#16161e" stroke="#292e42"/>
+  <text x="36" y="337" class="mono" font-size="12" fill="#7dcfff">&#9670;</text>
+  <text x="52" y="337" class="mono" font-size="12" fill="#a9b1d6">Live Telemetry</text>
+  <rect x="368" y="324" width="30" height="17" rx="4" fill="#ff9e64" fill-opacity="0.12"/>
+  <text x="383" y="336" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#ff9e64">[t]</text>
+  <rect x="22" y="352" width="388" height="29" rx="6" fill="#16161e" stroke="#292e42"/>
+  <text x="36" y="371" class="mono" font-size="12" fill="#7dcfff">&#9670;</text>
+  <text x="52" y="371" class="mono" font-size="12" fill="#a9b1d6">Ask Me Anything</text>
+  <rect x="368" y="358" width="30" height="17" rx="4" fill="#ff9e64" fill-opacity="0.12"/>
+  <text x="383" y="370" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#ff9e64">[?]</text>
+  <rect x="430" y="52" width="408" height="232" rx="8" fill="#16161e" stroke="#292e42"/>
+  <text x="446" y="73" class="mono" font-size="11" fill="#7dcfff">~/eshwarchandrams07-dev/identity.lua</text>
+  <text x="822" y="73" text-anchor="end" class="mono" font-size="11" fill="#565f89">lua &#8226; utf-8</text>
+  <line x1="446" y1="84" x2="822" y2="84" stroke="#292e42"/>
+  <rect x="440" y="116" width="388" height="20" rx="4" fill="#7aa2f7" fill-opacity="0.11"/>
+  <text x="462" y="108" text-anchor="end" class="mono" font-size="11.5" fill="#3b4261">1</text>
+  <text x="474" y="108" class="mono" font-size="11.8" xml:space="preserve"><tspan fill="#bb9af7">local</tspan> <tspan fill="#7aa2f7">profile</tspan> <tspan fill="#89ddff">=</tspan> <tspan fill="#c0caf5">{</tspan></text>
+  <text x="462" y="130" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#7aa2f7">2</text>
+  <text x="474" y="130" class="mono" font-size="11.8" xml:space="preserve">  <tspan fill="#bb9af7">user</tspan> <tspan fill="#89ddff">=</tspan> <tspan fill="#9ece6a">"Eshwar"</tspan><tspan fill="#c0caf5">,</tspan></text>
+  <text x="462" y="152" text-anchor="end" class="mono" font-size="11.5" fill="#3b4261">3</text>
+  <text x="474" y="152" class="mono" font-size="11.8" xml:space="preserve">  <tspan fill="#bb9af7">handle</tspan> <tspan fill="#89ddff">=</tspan> <tspan fill="#9ece6a">"eshwarchandrams07-dev"</tspan><tspan fill="#c0caf5">,</tspan></text>
+  <text x="462" y="174" text-anchor="end" class="mono" font-size="11.5" fill="#3b4261">4</text>
+  <text x="474" y="174" class="mono" font-size="11.8" xml:space="preserve">  <tspan fill="#bb9af7">role</tspan> <tspan fill="#89ddff">=</tspan> <tspan fill="#9ece6a">"Developer // Builder"</tspan><tspan fill="#c0caf5">,</tspan></text>
+  <text x="462" y="196" text-anchor="end" class="mono" font-size="11.5" fill="#3b4261">5</text>
+  <text x="474" y="196" class="mono" font-size="11.8" xml:space="preserve">  <tspan fill="#bb9af7">location</tspan> <tspan fill="#89ddff">=</tspan> <tspan fill="#9ece6a">"Earth / Terminal"</tspan><tspan fill="#c0caf5">,</tspan></text>
+  <text x="462" y="218" text-anchor="end" class="mono" font-size="11.5" fill="#3b4261">6</text>
+  <text x="474" y="218" class="mono" font-size="11.8" xml:space="preserve"><tspan fill="#c0caf5">}</tspan></text>
+  <text x="462" y="240" text-anchor="end" class="mono" font-size="11.5" fill="#3b4261">7</text>
+  <text x="474" y="240" class="mono" font-size="11.8" xml:space="preserve"><tspan fill="#565f89" font-style="italic">-- Shipping tools &amp; systems in public</tspan></text>
+  <rect x="430" y="296" width="408" height="86" rx="8" fill="#16161e" stroke="#292e42"/>
+  <text x="446" y="317" class="mono" font-size="10.5" fill="#565f89">COMMIT_WAVEFORM // <tspan fill="#9ece6a" font-weight="700">READY</tspan></text>
+  <text x="822" y="317" text-anchor="end" class="mono" font-size="10.5" fill="#565f89">STANDBY // RUN WORKFLOW</text>
+  <g clip-path="url(#wave-clip)">
+    <path d="M 446 352.0 L 450 354.9 L 454 357.6 L 458 359.7 L 462 361.3 L 466 362.1 L 470 362.1 L 474 361.4 L 478 360.0 L 482 358.1 L 486 355.9 L 490 353.6 L 494 351.5 L 498 349.7 L 502 348.3 L 506 347.5 L 510 347.2 L 514 347.4 L 518 348.1 L 522 349.0 L 526 349.9 L 530 350.9 L 534 351.6 L 538 352.0 L 542 352.0 L 546 351.6 L 550 350.9 L 554 349.9 L 558 349.0 L 562 348.1 L 566 347.4 L 570 347.2 L 574 347.5 L 578 348.3 L 582 349.7 L 586 351.5 L 590 353.6 L 594 355.9 L 598 358.1 L 602 360.0 L 606 361.4 L 610 362.1 L 614 362.1 L 618 361.3 L 622 359.7 L 626 357.6 L 630 354.9 L 634 352.0 L 638 349.1 L 642 346.4 L 646 344.3 L 650 342.7 L 654 341.9 L 658 341.9 L 662 342.6 L 666 344.0 L 670 345.9 L 674 348.1 L 678 350.4 L 682 352.5 L 686 354.3 L 690 355.7 L 694 356.5 L 698 356.8 L 702 356.6 L 706 355.9 L 710 355.0 L 714 354.1 L 718 353.1 L 722 352.4 L 726 352.0 L 730 352.0 L 734 352.4 L 738 353.1 L 742 354.1 L 746 355.0 L 750 355.9 L 754 356.6 L 758 356.8 L 762 356.5 L 766 355.7 L 770 354.3 L 774 352.5 L 778 350.4 L 782 348.1 L 786 345.9 L 790 344.0 L 794 342.6 L 798 341.9 L 802 341.9 L 806 342.7 L 810 344.3 L 814 346.4 L 818 349.1 L 822 352.0 L 826 354.9 L 830 357.6 L 834 359.7 L 838 361.3 L 842 362.1 L 846 362.1 L 850 361.4 L 854 360.0 L 858 358.1 L 862 355.9 L 866 353.6 L 870 351.5 L 874 349.7 L 878 348.3 L 882 347.5 L 886 347.2 L 890 347.4 L 894 348.1 L 898 349.0 L 902 349.9 L 906 350.9 L 910 351.6 L 914 352.0 L 918 352.0 L 922 351.6 L 926 350.9 L 930 349.9 L 934 349.0 L 938 348.1 L 942 347.4 L 946 347.2 L 950 347.5 L 954 348.3 L 958 349.7 L 962 351.5 L 966 353.6 L 970 355.9 L 974 358.1 L 978 360.0 L 982 361.4 L 986 362.1 L 990 362.1 L 994 361.3 L 998 359.7 L 1002 357.6 L 1006 354.9 L 1010 352.0 L 1014 349.1 L 1018 346.4 L 1022 344.3 L 1026 342.7 L 1030 341.9 L 1034 341.9 L 1038 342.6 L 1042 344.0 L 1046 345.9 L 1050 348.1 L 1054 350.4 L 1058 352.5 L 1062 354.3 L 1066 355.7 L 1070 356.5 L 1074 356.8 L 1078 356.6 L 1082 355.9 L 1086 355.0 L 1090 354.1 L 1094 353.1 L 1098 352.4 L 1102 352.0 L 1106 352.0 L 1110 352.4 L 1114 353.1 L 1118 354.1 L 1122 355.0 L 1126 355.9 L 1130 356.6 L 1134 356.8 L 1138 356.5 L 1142 355.7 L 1146 354.3 L 1150 352.5 L 1154 350.4 L 1158 348.1 L 1162 345.9 L 1166 344.0 L 1170 342.6 L 1174 341.9 L 1178 341.9 L 1182 342.7 L 1186 344.3 L 1190 346.4 L 1194 349.1 L 1198 352.0" fill="none" stroke="#7aa2f7" stroke-width="1.8" class="wave-a"/>
+    <path d="M 446 359.5 L 450 359.3 L 454 358.9 L 458 358.2 L 462 357.2 L 466 356.0 L 470 354.7 L 474 353.2 L 478 351.7 L 482 350.3 L 486 348.8 L 490 347.6 L 494 346.4 L 498 345.5 L 502 344.9 L 506 344.6 L 510 344.5 L 514 344.8 L 518 345.3 L 522 346.1 L 526 347.2 L 530 348.4 L 534 349.8 L 538 351.2 L 542 352.8 L 546 354.2 L 550 355.6 L 554 356.8 L 558 357.9 L 562 358.7 L 566 359.2 L 570 359.5 L 574 359.4 L 578 359.1 L 582 358.5 L 586 357.6 L 590 356.4 L 594 355.2 L 598 353.7 L 602 352.3 L 606 350.8 L 610 349.3 L 614 348.0 L 618 346.8 L 622 345.8 L 626 345.1 L 630 344.7 L 634 344.5 L 638 344.7 L 642 345.1 L 646 345.8 L 650 346.8 L 654 348.0 L 658 349.3 L 662 350.8 L 666 352.3 L 670 353.7 L 674 355.2 L 678 356.4 L 682 357.6 L 686 358.5 L 690 359.1 L 694 359.4 L 698 359.5 L 702 359.2 L 706 358.7 L 710 357.9 L 714 356.8 L 718 355.6 L 722 354.2 L 726 352.8 L 730 351.2 L 734 349.8 L 738 348.4 L 742 347.2 L 746 346.1 L 750 345.3 L 754 344.8 L 758 344.5 L 762 344.6 L 766 344.9 L 770 345.5 L 774 346.4 L 778 347.6 L 782 348.8 L 786 350.3 L 790 351.7 L 794 353.2 L 798 354.7 L 802 356.0 L 806 357.2 L 810 358.2 L 814 358.9 L 818 359.3 L 822 359.5 L 826 359.3 L 830 358.9 L 834 358.2 L 838 357.2 L 842 356.0 L 846 354.7 L 850 353.2 L 854 351.7 L 858 350.3 L 862 348.8 L 866 347.6 L 870 346.4 L 874 345.5 L 878 344.9 L 882 344.6 L 886 344.5 L 890 344.8 L 894 345.3 L 898 346.1 L 902 347.2 L 906 348.4 L 910 349.8 L 914 351.2 L 918 352.8 L 922 354.2 L 926 355.6 L 930 356.8 L 934 357.9 L 938 358.7 L 942 359.2 L 946 359.5 L 950 359.4 L 954 359.1 L 958 358.5 L 962 357.6 L 966 356.4 L 970 355.2 L 974 353.7 L 978 352.3 L 982 350.8 L 986 349.3 L 990 348.0 L 994 346.8 L 998 345.8 L 1002 345.1 L 1006 344.7 L 1010 344.5 L 1014 344.7 L 1018 345.1 L 1022 345.8 L 1026 346.8 L 1030 348.0 L 1034 349.3 L 1038 350.8 L 1042 352.3 L 1046 353.7 L 1050 355.2 L 1054 356.4 L 1058 357.6 L 1062 358.5 L 1066 359.1 L 1070 359.4 L 1074 359.5 L 1078 359.2 L 1082 358.7 L 1086 357.9 L 1090 356.8 L 1094 355.6 L 1098 354.2 L 1102 352.8 L 1106 351.2 L 1110 349.8 L 1114 348.4 L 1118 347.2 L 1122 346.1 L 1126 345.3 L 1130 344.8 L 1134 344.5 L 1138 344.6 L 1142 344.9 L 1146 345.5 L 1150 346.4 L 1154 347.6 L 1158 348.8 L 1162 350.3 L 1166 351.7 L 1170 353.2 L 1174 354.7 L 1178 356.0 L 1182 357.2 L 1186 358.2 L 1190 358.9 L 1194 359.3 L 1198 359.5" fill="none" stroke="#9ece6a" stroke-opacity="0.58" stroke-width="1.3" class="wave-b"/>
+  </g>
+  <path d="M 1 397 L 859 397 L 859 418 A 9 9 0 0 1 850 427 L 10 427 A 9 9 0 0 1 1 418 Z" fill="#16161e"/>
+  <line x1="1" y1="397" x2="859" y2="397" stroke="#292e42"/>
+  <path d="M 1 398 L 70 398 L 70 427 L 10 427 A 9 9 0 0 1 1 418 Z" fill="#7aa2f7"/>
+  <text x="35" y="417" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#15161e">NORMAL</text>
+  <rect x="70" y="398" width="76" height="30" fill="#292e42"/>
+  <text x="108" y="417" text-anchor="middle" class="mono" font-size="11" fill="#bb9af7">&#9095; main</text>
+  <text x="160" y="417" class="mono" font-size="11" fill="#a9b1d6">identity.lua</text>
+  <text x="548" y="417" text-anchor="end" class="mono" font-size="11" fill="#7dcfff">LSP: tsserver, pyright, gopls</text>
+  <text x="750" y="417" text-anchor="end" class="mono" font-size="11" fill="#9ece6a">Git • Docker • Terminal</text>
+  <path d="M 766 398 L 859 398 L 859 418 A 9 9 0 0 1 850 427 L 766 427 Z" fill="#7aa2f7"/>
+  <text x="813" y="417" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#15161e">STANDBY</text>
+</svg>
