@@ -18,15 +18,6 @@ PROFILE_FILE = ROOT / "profile.json"
 STATS_OUT_FILE = ROOT / "assets" / "stats-terminal.svg"
 DASHBOARD_OUT_FILE = ROOT / "assets" / "nvim-dashboard.svg"
 
-ASCII_LOGO = [
-    "███████╗███████╗██╗  ██╗██╗    ██╗ █████╗ ██████╗ ",
-    "██╔════╝██╔════╝██║  ██║██║    ██║██╔══██╗██╔══██╗",
-    "█████╗  ███████╗███████║██║ █╗ ██║███████║██████╔╝",
-    "██╔══╝  ╚════██║██╔══██║██║███╗██║██╔══██║██╔══██╗",
-    "███████╗███████║██║  ██║╚███╔███╔╝██║  ██║██║  ██║",
-    "╚══════╝╚══════╝╚═╝  ╚═╝ ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝  ╚═╝",
-]
-
 GRAPHQL_QUERY = """
 query($login: String!) {
   user(login: $login) {
@@ -307,15 +298,101 @@ def render_lualine(height: int, active_file: str, lsp_text: str, tools_text: str
   <text x="813" y="{text_y}" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="{PALETTE['dark_ink']}">{esc(clock_text)}</text>"""
 
 
+def render_vector_wordmark(origin_x: int, origin_y: int) -> str:
+    """Render a crisp 3D vector ESHWAR wordmark without font-fallback artifacts."""
+    shapes: list[tuple[str, dict[str, object]]] = []
+    pitch = 52  # 38-42px glyph + 10-14px clean gap
+
+    def add_rect(x: int, y: int, w: int, h: int) -> None:
+        shapes.append(("rect", {"x": x, "y": y, "width": w, "height": h, "rx": 2}))
+
+    # E (dx = 0)
+    gx = origin_x
+    add_rect(gx, origin_y, 11, 56)
+    add_rect(gx, origin_y, 38, 11)
+    add_rect(gx, origin_y + 22, 30, 11)
+    add_rect(gx, origin_y + 45, 38, 11)
+
+    # S (dx = 1)
+    gx = origin_x + pitch
+    add_rect(gx, origin_y, 38, 11)
+    add_rect(gx, origin_y, 11, 33)
+    add_rect(gx, origin_y + 22, 38, 11)
+    add_rect(gx + 27, origin_y + 22, 11, 34)
+    add_rect(gx, origin_y + 45, 38, 11)
+
+    # H (dx = 2)
+    gx = origin_x + pitch * 2
+    add_rect(gx, origin_y, 11, 56)
+    add_rect(gx + 27, origin_y, 11, 56)
+    add_rect(gx, origin_y + 22, 38, 11)
+
+    # W (dx = 3)
+    gx = origin_x + pitch * 3
+    add_rect(gx, origin_y, 10, 56)
+    add_rect(gx + 16, origin_y + 20, 10, 36)
+    add_rect(gx + 32, origin_y, 10, 56)
+    add_rect(gx, origin_y + 45, 42, 11)
+
+    # A (dx = 4)
+    gx = origin_x + pitch * 4 + 4
+    add_rect(gx, origin_y, 11, 56)
+    add_rect(gx + 27, origin_y, 11, 56)
+    add_rect(gx, origin_y, 38, 11)
+    add_rect(gx, origin_y + 24, 38, 11)
+
+    # R (dx = 5)
+    gx = origin_x + pitch * 5 + 4
+    add_rect(gx, origin_y, 11, 56)
+    add_rect(gx, origin_y, 36, 11)
+    add_rect(gx + 27, origin_y + 4, 11, 27)
+    add_rect(gx, origin_y + 23, 35, 11)
+    shapes.append(
+        (
+            "polygon",
+            {
+                "points": f"{gx + 16},{origin_y + 32} {gx + 27},{origin_y + 32} {gx + 39},{origin_y + 56} {gx + 27},{origin_y + 56}"
+            },
+        )
+    )
+
+    shadow_els: list[str] = []
+    front_els: list[str] = []
+    for tag, attrs in shapes:
+        if tag == "rect":
+            sx = int(attrs["x"]) + 3
+            sy = int(attrs["y"]) + 3
+            shadow_els.append(
+                f'    <rect x="{sx}" y="{sy}" width="{attrs["width"]}" height="{attrs["height"]}" '
+                f'rx="{attrs["rx"]}" fill="#2e3c64"/>'
+            )
+            front_els.append(
+                f'    <rect x="{attrs["x"]}" y="{attrs["y"]}" width="{attrs["width"]}" height="{attrs["height"]}" '
+                f'rx="{attrs["rx"]}" fill="{PALETTE["blue"]}"/>'
+            )
+        else:
+            pts = str(attrs["points"])
+            shifted = " ".join(
+                f"{int(x) + 3},{int(y) + 3}" for x, y in (p.split(",") for p in pts.split())
+            )
+            shadow_els.append(f'    <polygon points="{shifted}" fill="#2e3c64"/>')
+            front_els.append(f'    <polygon points="{pts}" fill="{PALETTE["blue"]}"/>')
+
+    return "  <g>\n" + "\n".join(shadow_els) + "\n" + "\n".join(front_els) + "\n  </g>"
+
+
 def render_dashboard_svg(username: str, metrics: dict, profile: dict) -> str:
-    """Render Sample 5 Tokyo Night Neovim Dashboard SVG with live waveform & stats."""
-    height = 428
+    """Render Tokyo Night Neovim Dashboard SVG with crisp vector wordmark & live waveform."""
+    height = 376
     identity = profile["identity"]
+    currently = profile["currently"]
     stack = profile["stack"]
     user_name = str(identity.get("user", "Eshwar"))[:28]
     handle = str(identity.get("handle", username))[:28]
     role = str(identity.get("role", "Developer // Builder"))[:34]
     location = str(identity.get("location", "Earth / Terminal"))[:34]
+    status_str = str(currently.get("status", "ONLINE // SHIPPING"))[:28]
+    editor_str = str(stack.get("editor", "Neovim (LazyVim)"))[:28]
     lsp_list = ", ".join(str(x) for x in stack.get("lsp", ["tsserver", "pyright", "gopls"]))[:28]
     tools_list = " • ".join(str(x) for x in stack.get("tools", ["Git", "Docker", "Terminal"]))[:24]
 
@@ -327,21 +404,14 @@ def render_dashboard_svg(username: str, metrics: dict, profile: dict) -> str:
         wave_meta = "STANDBY // RUN WORKFLOW"
         diff_label = "+12 ~3 -0"
 
-    wave1 = build_wave_path(446, 352, period=376, cycles=4, amp=11.0, mod_cycles=1, use_cos=False)
-    wave2 = build_wave_path(446, 352, period=376, cycles=3, amp=7.5, mod_cycles=1, use_cos=True)
+    wave1 = build_wave_path(446, 300, period=376, cycles=4, amp=11.0, mod_cycles=1, use_cos=False)
+    wave2 = build_wave_path(446, 300, period=376, cycles=3, amp=7.5, mod_cycles=1, use_cos=True)
 
     parts: list[str] = [
         f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" viewBox="0 0 {WIDTH} {height}" role="img" aria-label="Neovim Dashboard — {esc(handle)}">
   <defs>
-    <filter id="nvim-glow" x="-15%" y="-15%" width="130%" height="130%">
-      <feGaussianBlur stdDeviation="2.2" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
     <clipPath id="wave-clip">
-      <rect x="446" y="328" width="376" height="48"/>
+      <rect x="446" y="276" width="376" height="48"/>
     </clipPath>
     <style>
       .mono {{ font-family: {FONT_MONO}; }}
@@ -366,76 +436,57 @@ def render_dashboard_svg(username: str, metrics: dict, profile: dict) -> str:
         render_bufferline("identity.lua", handle, diff_label),
     ]
 
-    # Left Pane: ASCII box + Telescope prompt
+    # Left Pane: Crisp vector wordmark + Telescope prompt + session metadata
     parts.append(
-        f'  <rect x="22" y="52" width="388" height="154" rx="8" fill="{PALETTE["bg_dark"]}" stroke="{PALETTE["border"]}"/>'
-    )
-    ascii_y = 75
-    parts.append('  <g filter="url(#nvim-glow)">')
-    for row in ASCII_LOGO:
-        parts.append(
-            f'    <text x="40" y="{ascii_y}" class="mono" font-size="10.2" font-weight="700" '
-            f'fill="{PALETTE["blue"]}">{esc(row)}</text>'
-        )
-        ascii_y += 14
-    parts.append("  </g>")
-    parts.append(
-        f'  <text x="40" y="186" class="mono" font-size="11.5" fill="{PALETTE["green"]}">:Telescope</text>'
+        f'  <rect x="22" y="52" width="388" height="278" rx="8" fill="{PALETTE["bg_dark"]}" stroke="{PALETTE["border"]}"/>'
     )
     parts.append(
-        f'  <text x="116" y="186" class="mono" font-size="11.5" fill="{PALETTE["fg"]}">find_files --profile={esc(user_name.lower())}</text>'
+        f'  <text x="42" y="75" class="mono" font-size="10.5" font-weight="700" fill="{PALETTE["muted"]}">NVIM v0.10 // LAZYVIM PROFILE</text>'
     )
-    cursor_x = 116 + int((21 + len(user_name)) * 6.9) + 4
+    parts.append(render_vector_wordmark(origin_x=64, origin_y=94))
     parts.append(
-        f'  <rect x="{min(cursor_x, 392)}" y="175" width="7" height="13" fill="{PALETTE["blue"]}" class="nvim-cursor"/>'
+        f'  <text x="42" y="182" class="mono" font-size="11.5" fill="{PALETTE["green"]}">:Telescope</text>'
     )
+    parts.append(
+        f'  <text x="118" y="182" class="mono" font-size="11.5" fill="{PALETTE["fg"]}">find_files --profile={esc(user_name.lower())}</text>'
+    )
+    cursor_x = 118 + int((21 + len(user_name)) * 6.9) + 4
+    parts.append(
+        f'  <rect x="{min(cursor_x, 392)}" y="171" width="7" height="13" fill="{PALETTE["blue"]}" class="nvim-cursor"/>'
+    )
+    parts.append(f'  <line x1="42" y1="202" x2="390" y2="202" stroke="{PALETTE["border"]}" stroke-dasharray="4 4"/>')
 
-    # Left Pane: Menu items
-    menu_items = [
-        ("Identity & Role", "[a]", True),
-        ("Currently Building", "[b]", False),
-        ("Languages & Tools", "[s]", False),
-        ("Live Telemetry", "[t]", False),
-        ("Ask Me Anything", "[?]", False),
+    session_rows = [
+        ("USER", user_name, PALETTE["blue"]),
+        ("EDITOR", editor_str, PALETTE["purple"]),
+        ("STATUS", status_str, PALETTE["green"]),
+        ("NAV", "Use interactive buttons below", PALETTE["cyan"]),
     ]
-    my = 216
-    for label, key, active in menu_items:
-        bg = PALETTE["bg_active"] if active else PALETTE["bg_dark"]
-        stroke = PALETTE["blue"] if active else PALETTE["border"]
-        fg = "#ffffff" if active else PALETTE["fg_dim"]
+    sy = 226
+    for skey, sval, scolor in session_rows:
         parts.append(
-            f'  <rect x="22" y="{my}" width="388" height="29" rx="6" fill="{bg}" stroke="{stroke}"/>'
+            f'  <text x="42" y="{sy}" class="mono" font-size="11" fill="{PALETTE["muted"]}">{esc(skey):<7} :</text>'
         )
         parts.append(
-            f'  <text x="36" y="{my + 19}" class="mono" font-size="12" fill="{PALETTE["cyan"]}">&#9670;</text>'
+            f'  <text x="116" y="{sy}" class="mono" font-size="11.5" fill="{scolor}">{esc(sval)}</text>'
         )
-        parts.append(
-            f'  <text x="52" y="{my + 19}" class="mono" font-size="12" fill="{fg}">{esc(label)}</text>'
-        )
-        parts.append(
-            f'  <rect x="368" y="{my + 6}" width="30" height="17" rx="4" fill="{PALETTE["orange"]}" fill-opacity="0.12"/>'
-        )
-        parts.append(
-            f'  <text x="383" y="{my + 18}" text-anchor="middle" class="mono" font-size="10.5" '
-            f'font-weight="700" fill="{PALETTE["orange"]}">{esc(key)}</text>'
-        )
-        my += 34
+        sy += 24
 
     # Right Pane: Code buffer card
     parts.append(
-        f'  <rect x="430" y="52" width="408" height="232" rx="8" fill="{PALETTE["bg_dark"]}" stroke="{PALETTE["border"]}"/>'
+        f'  <rect x="430" y="52" width="408" height="182" rx="8" fill="{PALETTE["bg_dark"]}" stroke="{PALETTE["border"]}"/>'
     )
     parts.append(
-        f'  <text x="446" y="73" class="mono" font-size="11" fill="{PALETTE["cyan"]}">~/{esc(handle)}/identity.lua</text>'
+        f'  <text x="446" y="72" class="mono" font-size="11" fill="{PALETTE["cyan"]}">~/{esc(handle)}/identity.lua</text>'
     )
     parts.append(
-        f'  <text x="822" y="73" text-anchor="end" class="mono" font-size="11" fill="{PALETTE["muted"]}">lua &#8226; utf-8</text>'
+        f'  <text x="822" y="72" text-anchor="end" class="mono" font-size="11" fill="{PALETTE["muted"]}">lua &#8226; utf-8</text>'
     )
-    parts.append(f'  <line x1="446" y1="84" x2="822" y2="84" stroke="{PALETTE["border"]}"/>')
+    parts.append(f'  <line x1="446" y1="82" x2="822" y2="82" stroke="{PALETTE["border"]}"/>')
 
     # Highlighted line 2 background
     parts.append(
-        f'  <rect x="440" y="116" width="388" height="20" rx="4" fill="{PALETTE["blue"]}" fill-opacity="0.11"/>'
+        f'  <rect x="440" y="108" width="388" height="19" rx="4" fill="{PALETTE["blue"]}" fill-opacity="0.11"/>'
     )
 
     code_rows = [
@@ -475,28 +526,28 @@ def render_dashboard_svg(username: str, metrics: dict, profile: dict) -> str:
             f'<tspan fill="{PALETTE["muted"]}" font-style="italic">-- Shipping tools &amp; systems in public</tspan>',
         ),
     ]
-    cy = 108
+    cy = 101
     for ln, is_hl, content_svg in code_rows:
         ln_color = PALETTE["blue"] if is_hl else PALETTE["line_nr"]
         ln_weight = ' font-weight="700"' if is_hl else ""
         parts.append(
-            f'  <text x="462" y="{cy}" text-anchor="end" class="mono" font-size="11.5"{ln_weight} fill="{ln_color}">{ln}</text>'
+            f'  <text x="462" y="{cy}" text-anchor="end" class="mono" font-size="11"{ln_weight} fill="{ln_color}">{ln}</text>'
         )
         parts.append(
-            f'  <text x="474" y="{cy}" class="mono" font-size="11.8" xml:space="preserve">{content_svg}</text>'
+            f'  <text x="474" y="{cy}" class="mono" font-size="11.5" xml:space="preserve">{content_svg}</text>'
         )
-        cy += 22
+        cy += 20
 
     # Right Pane: Commit waveform card
     parts.append(
-        f'  <rect x="430" y="296" width="408" height="86" rx="8" fill="{PALETTE["bg_dark"]}" stroke="{PALETTE["border"]}"/>'
+        f'  <rect x="430" y="246" width="408" height="84" rx="8" fill="{PALETTE["bg_dark"]}" stroke="{PALETTE["border"]}"/>'
     )
     parts.append(
-        f'  <text x="446" y="317" class="mono" font-size="10.5" fill="{PALETTE["muted"]}">COMMIT_WAVEFORM // '
+        f'  <text x="446" y="266" class="mono" font-size="10.5" fill="{PALETTE["muted"]}">COMMIT_WAVEFORM // '
         f'<tspan fill="{PALETTE["green"]}" font-weight="700">{"LIVE" if synced else "READY"}</tspan></text>'
     )
     parts.append(
-        f'  <text x="822" y="317" text-anchor="end" class="mono" font-size="10.5" fill="{PALETTE["muted"]}">{esc(wave_meta)}</text>'
+        f'  <text x="822" y="266" text-anchor="end" class="mono" font-size="10.5" fill="{PALETTE["muted"]}">{esc(wave_meta)}</text>'
     )
     parts.append('  <g clip-path="url(#wave-clip)">')
     parts.append(

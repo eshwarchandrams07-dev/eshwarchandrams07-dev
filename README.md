@@ -2,10 +2,22 @@
   <img src="./assets/nvim-dashboard.svg" width="860" alt="Neovim Dashboard — eshwarchandrams07-dev">
 </div>
 
-<!-- EDIT: Update profile.json (and README buffers below) to customize your details -->
+<div align="center">
+  <a href="#currently"><img src="./assets/btn-currently.svg" width="166" height="36" alt="Currently Building [b]"></a>
+  <a href="#stack"><img src="./assets/btn-stack.svg" width="166" height="36" alt="Languages &amp; Tools [s]"></a>
+  <a href="#telemetry"><img src="./assets/btn-telemetry.svg" width="166" height="36" alt="Live Telemetry [t]"></a>
+  <a href="#snake"><img src="./assets/btn-snake.svg" width="166" height="36" alt="Contribution Snake [g]"></a>
+  <a href="https://github.com/eshwarchandrams07-dev/eshwarchandrams07-dev/issues/new?title=Hey+Eshwar!"><img src="./assets/btn-ask.svg" width="166" height="36" alt="Ask Me Anything [?]"></a>
+</div>
 
-<details>
-<summary><code>[b] :b currently.lua</code> — Currently Building</summary>
+<!-- EDIT: Update profile.json (and the Lua buffers below) to customize your details -->
+
+---
+
+### currently
+
+<details open>
+<summary><code>~/eshwarchandrams07-dev/currently.lua</code></summary>
 
 ```lua
 return {
@@ -18,8 +30,10 @@ return {
 
 </details>
 
-<details>
-<summary><code>[s] :b stack.lua</code> — Languages &amp; Tools</summary>
+### stack
+
+<details open>
+<summary><code>~/eshwarchandrams07-dev/stack.lua</code></summary>
 
 ```lua
 local stack = {
@@ -28,21 +42,6 @@ local stack = {
   editor    = "Neovim (LazyVim)",
   lsp       = { "tsserver", "pyright", "gopls" },
 }
-```
-
-</details>
-
-<details>
-<summary><code>[?] :b contact.lua</code> — Ask Me Anything</summary>
-
-```lua
-local ask_me = {
-  "Code & system architecture",
-  "Interactive CLI & web tools",
-  "AI engineering & side quests",
-}
-
-github = "@eshwarchandrams07-dev"
 ```
 
 </details>
@@ -57,7 +56,7 @@ github = "@eshwarchandrams07-dev"
 
 ---
 
-### `> :b telemetry.sh`
+### telemetry
 
 <div align="center">
   <img src="./assets/stats-terminal.svg" width="860" alt="Neovim Telemetry — eshwarchandrams07-dev">
@@ -65,7 +64,7 @@ github = "@eshwarchandrams07-dev"
 
 ---
 
-### `> :!./snake.sh`
+### snake
 
 <div align="center">
   <picture>
