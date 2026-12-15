@@ -18,6 +18,15 @@ PROFILE_FILE = ROOT / "profile.json"
 STATS_OUT_FILE = ROOT / "assets" / "stats-terminal.svg"
 DASHBOARD_OUT_FILE = ROOT / "assets" / "nvim-dashboard.svg"
 
+ASCII_LOGO = [
+    "███████╗███████╗██╗  ██╗██╗    ██╗ █████╗ ██████╗ ",
+    "██╔════╝██╔════╝██║  ██║██║    ██║██╔══██╗██╔══██╗",
+    "█████╗  ███████╗███████║██║ █╗ ██║███████║██████╔╝",
+    "██╔══╝  ╚════██║██╔══██║██║███╗██║██╔══██║██╔══██╗",
+    "███████╗███████║██║  ██║╚███╔███╔╝██║  ██║██║  ██║",
+    "╚══════╝╚══════╝╚═╝  ╚═╝ ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝  ╚═╝",
+]
+
 GRAPHQL_QUERY = """
 query($login: String!) {
   user(login: $login) {
@@ -298,87 +307,69 @@ def render_lualine(height: int, active_file: str, lsp_text: str, tools_text: str
   <text x="813" y="{text_y}" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="{PALETTE['dark_ink']}">{esc(clock_text)}</text>"""
 
 
-def render_vector_wordmark(origin_x: int, origin_y: int) -> str:
-    """Render a crisp 3D vector ESHWAR wordmark without font-fallback artifacts."""
-    shapes: list[tuple[str, dict[str, object]]] = []
-    pitch = 52  # 38-42px glyph + 10-14px clean gap
+def render_ansi_shadow_logo(origin_x: int, origin_y: int) -> str:
+    """Render the exact ANSI Shadow ASCII art cleanly in SVG without font fallback stripes."""
+    cw = 7.0
+    ch = 13.0
+    d = 1.4
+    shadow_color = "#415a9c"
 
-    def add_rect(x: int, y: int, w: int, h: int) -> None:
-        shapes.append(("rect", {"x": x, "y": y, "width": w, "height": h, "rx": 2}))
+    blocks: list[str] = []
+    shadows: list[str] = []
 
-    # E (dx = 0)
-    gx = origin_x
-    add_rect(gx, origin_y, 11, 56)
-    add_rect(gx, origin_y, 38, 11)
-    add_rect(gx, origin_y + 22, 30, 11)
-    add_rect(gx, origin_y + 45, 38, 11)
+    for r_idx, row in enumerate(ASCII_LOGO):
+        y = origin_y + r_idx * ch
+        c_idx = 0
+        n = len(row)
+        while c_idx < n:
+            ch_val = row[c_idx]
+            if ch_val == "█":
+                start = c_idx
+                while c_idx < n and row[c_idx] == "█":
+                    c_idx += 1
+                bx = origin_x + start * cw
+                bw = (c_idx - start) * cw
+                blocks.append(
+                    f'    <rect x="{bx:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{ch:.1f}" fill="{PALETTE["blue"]}"/>'
+                )
+                continue
 
-    # S (dx = 1)
-    gx = origin_x + pitch
-    add_rect(gx, origin_y, 38, 11)
-    add_rect(gx, origin_y, 11, 33)
-    add_rect(gx, origin_y + 22, 38, 11)
-    add_rect(gx + 27, origin_y + 22, 11, 34)
-    add_rect(gx, origin_y + 45, 38, 11)
+            x = origin_x + c_idx * cw
+            mx = x + cw / 2.0
+            my = y + ch / 2.0
+            if ch_val == "═":
+                shadows.append(f"M {x:.1f} {my - d:.1f} H {x + cw:.1f} M {x:.1f} {my + d:.1f} H {x + cw:.1f}")
+            elif ch_val == "║":
+                shadows.append(f"M {mx - d:.1f} {y:.1f} V {y + ch:.1f} M {mx + d:.1f} {y:.1f} V {y + ch:.1f}")
+            elif ch_val == "╔":
+                shadows.append(
+                    f"M {mx - d:.1f} {y + ch:.1f} V {my - d:.1f} H {x + cw:.1f} "
+                    f"M {mx + d:.1f} {y + ch:.1f} V {my + d:.1f} H {x + cw:.1f}"
+                )
+            elif ch_val == "╗":
+                shadows.append(
+                    f"M {x:.1f} {my - d:.1f} H {mx + d:.1f} V {y + ch:.1f} "
+                    f"M {x:.1f} {my + d:.1f} H {mx - d:.1f} V {y + ch:.1f}"
+                )
+            elif ch_val == "╚":
+                shadows.append(
+                    f"M {mx - d:.1f} {y:.1f} V {my + d:.1f} H {x + cw:.1f} "
+                    f"M {mx + d:.1f} {y:.1f} V {my - d:.1f} H {x + cw:.1f}"
+                )
+            elif ch_val == "╝":
+                shadows.append(
+                    f"M {x:.1f} {my + d:.1f} H {mx + d:.1f} V {y:.1f} "
+                    f"M {x:.1f} {my - d:.1f} H {mx - d:.1f} V {y:.1f}"
+                )
+            c_idx += 1
 
-    # H (dx = 2)
-    gx = origin_x + pitch * 2
-    add_rect(gx, origin_y, 11, 56)
-    add_rect(gx + 27, origin_y, 11, 56)
-    add_rect(gx, origin_y + 22, 38, 11)
-
-    # W (dx = 3)
-    gx = origin_x + pitch * 3
-    add_rect(gx, origin_y, 10, 56)
-    add_rect(gx + 16, origin_y + 20, 10, 36)
-    add_rect(gx + 32, origin_y, 10, 56)
-    add_rect(gx, origin_y + 45, 42, 11)
-
-    # A (dx = 4)
-    gx = origin_x + pitch * 4 + 4
-    add_rect(gx, origin_y, 11, 56)
-    add_rect(gx + 27, origin_y, 11, 56)
-    add_rect(gx, origin_y, 38, 11)
-    add_rect(gx, origin_y + 24, 38, 11)
-
-    # R (dx = 5)
-    gx = origin_x + pitch * 5 + 4
-    add_rect(gx, origin_y, 11, 56)
-    add_rect(gx, origin_y, 36, 11)
-    add_rect(gx + 27, origin_y + 4, 11, 27)
-    add_rect(gx, origin_y + 23, 35, 11)
-    shapes.append(
-        (
-            "polygon",
-            {
-                "points": f"{gx + 16},{origin_y + 32} {gx + 27},{origin_y + 32} {gx + 39},{origin_y + 56} {gx + 27},{origin_y + 56}"
-            },
-        )
+    shadow_path = " ".join(shadows)
+    return (
+        "  <g>\n"
+        f'    <path d="{shadow_path}" fill="none" stroke="{shadow_color}" stroke-width="1" stroke-linecap="square"/>\n'
+        + "\n".join(blocks)
+        + "\n  </g>"
     )
-
-    shadow_els: list[str] = []
-    front_els: list[str] = []
-    for tag, attrs in shapes:
-        if tag == "rect":
-            sx = int(attrs["x"]) + 3
-            sy = int(attrs["y"]) + 3
-            shadow_els.append(
-                f'    <rect x="{sx}" y="{sy}" width="{attrs["width"]}" height="{attrs["height"]}" '
-                f'rx="{attrs["rx"]}" fill="#2e3c64"/>'
-            )
-            front_els.append(
-                f'    <rect x="{attrs["x"]}" y="{attrs["y"]}" width="{attrs["width"]}" height="{attrs["height"]}" '
-                f'rx="{attrs["rx"]}" fill="{PALETTE["blue"]}"/>'
-            )
-        else:
-            pts = str(attrs["points"])
-            shifted = " ".join(
-                f"{int(x) + 3},{int(y) + 3}" for x, y in (p.split(",") for p in pts.split())
-            )
-            shadow_els.append(f'    <polygon points="{shifted}" fill="#2e3c64"/>')
-            front_els.append(f'    <polygon points="{pts}" fill="{PALETTE["blue"]}"/>')
-
-    return "  <g>\n" + "\n".join(shadow_els) + "\n" + "\n".join(front_els) + "\n  </g>"
 
 
 def render_dashboard_svg(username: str, metrics: dict, profile: dict) -> str:
@@ -443,7 +434,7 @@ def render_dashboard_svg(username: str, metrics: dict, profile: dict) -> str:
     parts.append(
         f'  <text x="42" y="75" class="mono" font-size="10.5" font-weight="700" fill="{PALETTE["muted"]}">NVIM v0.10 // LAZYVIM PROFILE</text>'
     )
-    parts.append(render_vector_wordmark(origin_x=64, origin_y=94))
+    parts.append(render_ansi_shadow_logo(origin_x=41, origin_y=86))
     parts.append(
         f'  <text x="42" y="182" class="mono" font-size="11.5" fill="{PALETTE["green"]}">:Telescope</text>'
     )
