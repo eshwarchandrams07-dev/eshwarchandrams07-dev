@@ -312,7 +312,8 @@ def render_ansi_shadow_logo(origin_x: int, origin_y: int) -> str:
     cw = 7.0
     ch = 13.0
     d = 1.4
-    shadow_color = "#415a9c"
+    fill_color = "#a61414"
+    shadow_color = "#5c1111"
 
     blocks: list[str] = []
     shadows: list[str] = []
@@ -330,7 +331,7 @@ def render_ansi_shadow_logo(origin_x: int, origin_y: int) -> str:
                 bx = origin_x + start * cw
                 bw = (c_idx - start) * cw
                 blocks.append(
-                    f'    <rect x="{bx:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{ch:.1f}" fill="{PALETTE["blue"]}"/>'
+                    f'    <rect x="{bx:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{ch:.1f}" fill="{fill_color}"/>'
                 )
                 continue
 
