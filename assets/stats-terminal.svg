@@ -43,7 +43,7 @@
   <text x="380" y="224" text-anchor="end" class="mono" font-size="12" font-weight="700" fill="#c0caf5">2</text>
   <rect x="414" y="50" width="424" height="186" rx="8" fill="#16161e" stroke="#292e42"/>
   <text x="430" y="72" class="mono" font-size="11.5" font-weight="700" fill="#7dcfff">TOP_LANGUAGES.LUA</text>
-  <text x="822" y="72" text-anchor="end" class="mono" font-size="10.5" fill="#565f89">2026-12-22 18:52 UTC</text>
+  <text x="822" y="72" text-anchor="end" class="mono" font-size="10.5" fill="#565f89">2026-12-23 05:06 UTC</text>
   <line x1="430" y1="82" x2="822" y2="82" stroke="#292e42"/>
   <circle cx="436" cy="104" r="4" fill="#f1e05a"/>
   <text x="448" y="108" class="mono" font-size="11.5" fill="#c0caf5">JavaScript</text>
@@ -80,5 +80,5 @@
   <text x="548" y="271" text-anchor="end" class="mono" font-size="11" fill="#7dcfff">LSP: tsserver, pyright, gopls</text>
   <text x="750" y="271" text-anchor="end" class="mono" font-size="11" fill="#9ece6a">Git • Docker • Terminal</text>
   <path d="M 766 252 L 859 252 L 859 272 A 9 9 0 0 1 850 281 L 766 281 Z" fill="#7aa2f7"/>
-  <text x="813" y="271" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#15161e">18:52 UTC</text>
+  <text x="813" y="271" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#15161e">05:06 UTC</text>
 </svg>
