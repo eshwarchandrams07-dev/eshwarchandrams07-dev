@@ -11,7 +11,14 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from crt_theme import FONT_MONO, PALETTE, WIDTH, esc
+from crt_theme import (
+    FONT_MONO,
+    PALETTE,
+    WIDTH,
+    esc,
+    render_gradient_waves_bg,
+    render_gradient_waves_defs,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 PROFILE_FILE = ROOT / "profile.json"
@@ -254,7 +261,7 @@ def build_wave_path(origin_x: int, center_y: int, period: int, cycles: int, amp:
 
 
 def render_bufferline(active_tab: str, handle: str, diff_label: str) -> str:
-    """Render the Tokyo Night Neovim top bufferline tab bar."""
+    """Render the translucent glass Neovim top bufferline tab bar."""
     tabs = [
         ("identity.lua", PALETTE["blue"], 124),
         ("currently.lua", PALETTE["green"], 130),
@@ -262,22 +269,25 @@ def render_bufferline(active_tab: str, handle: str, diff_label: str) -> str:
         ("telemetry.sh", PALETTE["orange"], 122),
     ]
     parts: list[str] = [
-        f'  <path d="M 1 10 A 9 9 0 0 1 10 1 L {WIDTH - 10} 1 A 9 9 0 0 1 {WIDTH - 1} 10 L {WIDTH - 1} 35 L 1 35 Z" fill="{PALETTE["bg_dark"]}"/>',
-        f'  <line x1="1" y1="35" x2="{WIDTH - 1}" y2="35" stroke="{PALETTE["border"]}"/>',
+        f'  <path d="M 1 10 A 9 9 0 0 1 10 1 L {WIDTH - 10} 1 A 9 9 0 0 1 {WIDTH - 1} 10 L {WIDTH - 1} 35 L 1 35 Z" fill="#0d0e17" fill-opacity="0.78"/>',
+        f'  <line x1="1" y1="35" x2="{WIDTH - 1}" y2="35" stroke="#c4b5fd" stroke-opacity="0.18"/>',
     ]
     cx = 1
     for name, dot_color, tab_w in tabs:
         is_active = name == active_tab
         if is_active:
-            parts.append(f'  <rect x="{cx}" y="1" width="{tab_w}" height="34" fill="{PALETTE["bg_main"]}"/>')
+            parts.append(
+                f'  <rect x="{cx}" y="1" width="{tab_w}" height="34" fill="{PALETTE["bg_main"]}" fill-opacity="0.62"/>'
+            )
             parts.append(f'  <rect x="{cx}" y="1" width="{tab_w}" height="2.5" fill="{PALETTE["blue"]}"/>')
         parts.append(f'  <circle cx="{cx + 16}" cy="18" r="3.5" fill="{dot_color}"/>')
-        txt_fill = PALETTE["fg"] if is_active else PALETTE["muted"]
+        txt_fill = PALETTE["fg"] if is_active else PALETTE["fg_dim"]
+        txt_op = "" if is_active else ' fill-opacity="0.62"'
         parts.append(
-            f'  <text x="{cx + 28}" y="22" class="mono" font-size="11.5" fill="{txt_fill}">{esc(name)}</text>'
+            f'  <text x="{cx + 28}" y="22" class="mono" font-size="11.5" fill="{txt_fill}"{txt_op}>{esc(name)}</text>'
         )
         cx += tab_w
-        parts.append(f'  <line x1="{cx}" y1="1" x2="{cx}" y2="35" stroke="{PALETTE["border"]}"/>')
+        parts.append(f'  <line x1="{cx}" y1="1" x2="{cx}" y2="35" stroke="#c4b5fd" stroke-opacity="0.14"/>')
 
     parts.append(
         f'  <text x="{WIDTH - 242}" y="22" text-anchor="end" class="mono" font-size="11" '
@@ -291,19 +301,19 @@ def render_bufferline(active_tab: str, handle: str, diff_label: str) -> str:
 
 
 def render_lualine(height: int, active_file: str, lsp_text: str, tools_text: str, clock_text: str) -> str:
-    """Render the Tokyo Night Neovim bottom lualine bar."""
+    """Render the translucent glass Neovim bottom lualine bar."""
     top_y = height - 31
     text_y = height - 11
-    return f"""  <path d="M 1 {top_y} L {WIDTH - 1} {top_y} L {WIDTH - 1} {height - 10} A 9 9 0 0 1 {WIDTH - 10} {height - 1} L 10 {height - 1} A 9 9 0 0 1 1 {height - 10} Z" fill="{PALETTE['bg_dark']}"/>
-  <line x1="1" y1="{top_y}" x2="{WIDTH - 1}" y2="{top_y}" stroke="{PALETTE['border']}"/>
-  <path d="M 1 {top_y + 1} L 70 {top_y + 1} L 70 {height - 1} L 10 {height - 1} A 9 9 0 0 1 1 {height - 10} Z" fill="{PALETTE['blue']}"/>
+    return f"""  <path d="M 1 {top_y} L {WIDTH - 1} {top_y} L {WIDTH - 1} {height - 10} A 9 9 0 0 1 {WIDTH - 10} {height - 1} L 10 {height - 1} A 9 9 0 0 1 1 {height - 10} Z" fill="#0d0e17" fill-opacity="0.82"/>
+  <line x1="1" y1="{top_y}" x2="{WIDTH - 1}" y2="{top_y}" stroke="#c4b5fd" stroke-opacity="0.18"/>
+  <path d="M 1 {top_y + 1} L 70 {top_y + 1} L 70 {height - 1} L 10 {height - 1} A 9 9 0 0 1 1 {height - 10} Z" fill="{PALETTE['blue']}" fill-opacity="0.94"/>
   <text x="35" y="{text_y}" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="{PALETTE['dark_ink']}">NORMAL</text>
-  <rect x="70" y="{top_y + 1}" width="76" height="30" fill="{PALETTE['border']}"/>
+  <rect x="70" y="{top_y + 1}" width="76" height="30" fill="{PALETTE['border']}" fill-opacity="0.72"/>
   <text x="108" y="{text_y}" text-anchor="middle" class="mono" font-size="11" fill="{PALETTE['purple']}">&#9095; main</text>
   <text x="160" y="{text_y}" class="mono" font-size="11" fill="{PALETTE['fg_dim']}">{esc(active_file)}</text>
   <text x="548" y="{text_y}" text-anchor="end" class="mono" font-size="11" fill="{PALETTE['cyan']}">{esc(lsp_text)}</text>
   <text x="750" y="{text_y}" text-anchor="end" class="mono" font-size="11" fill="{PALETTE['green']}">{esc(tools_text)}</text>
-  <path d="M 766 {top_y + 1} L {WIDTH - 1} {top_y + 1} L {WIDTH - 1} {height - 10} A 9 9 0 0 1 {WIDTH - 10} {height - 1} L 766 {height - 1} Z" fill="{PALETTE['blue']}"/>
+  <path d="M 766 {top_y + 1} L {WIDTH - 1} {top_y + 1} L {WIDTH - 1} {height - 10} A 9 9 0 0 1 {WIDTH - 10} {height - 1} L 766 {height - 1} Z" fill="{PALETTE['blue']}" fill-opacity="0.94"/>
   <text x="813" y="{text_y}" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="{PALETTE['dark_ink']}">{esc(clock_text)}</text>"""
 
 
@@ -402,6 +412,7 @@ def render_dashboard_svg(username: str, metrics: dict, profile: dict) -> str:
     parts: list[str] = [
         f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" viewBox="0 0 {WIDTH} {height}" role="img" aria-label="Neovim Dashboard — {esc(handle)}">
   <defs>
+{render_gradient_waves_defs(height)}
     <clipPath id="wave-clip">
       <rect x="446" y="276" width="376" height="48"/>
     </clipPath>
@@ -424,13 +435,16 @@ def render_dashboard_svg(username: str, metrics: dict, profile: dict) -> str:
       .wave-b {{ animation: wave-scroll-b 4.4s linear infinite; }}
     </style>
   </defs>
-  <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{height - 1}" rx="10" fill="{PALETTE['bg_main']}" stroke="{PALETTE['border']}"/>""",
+{render_gradient_waves_bg(height, phase_shift=0.0)}""",
         render_bufferline("identity.lua", handle, diff_label),
     ]
 
-    # Left Pane: Crisp vector wordmark + Telescope prompt + session metadata
+    # Left Pane: Translucent glass card + crisp vector wordmark + Telescope prompt + session metadata
     parts.append(
-        f'  <rect x="22" y="52" width="388" height="278" rx="8" fill="{PALETTE["bg_dark"]}" stroke="{PALETTE["border"]}"/>'
+        '  <rect x="22" y="52" width="388" height="278" rx="8" fill="#0d0e17" fill-opacity="0.82" stroke="#c4b5fd" stroke-opacity="0.24"/>'
+    )
+    parts.append(
+        '  <rect x="22.5" y="52.5" width="387" height="277" rx="7.5" fill="url(#gw-glass-sheen)"/>'
     )
     parts.append(
         f'  <text x="42" y="75" class="mono" font-size="10.5" font-weight="700" fill="{PALETTE["muted"]}">NVIM v0.10 // LAZYVIM PROFILE</text>'
@@ -446,7 +460,7 @@ def render_dashboard_svg(username: str, metrics: dict, profile: dict) -> str:
     parts.append(
         f'  <rect x="{min(cursor_x, 392)}" y="171" width="7" height="13" fill="{PALETTE["blue"]}" class="nvim-cursor"/>'
     )
-    parts.append(f'  <line x1="42" y1="202" x2="390" y2="202" stroke="{PALETTE["border"]}" stroke-dasharray="4 4"/>')
+    parts.append('  <line x1="42" y1="202" x2="390" y2="202" stroke="#c4b5fd" stroke-opacity="0.16" stroke-dasharray="4 4"/>')
 
     session_rows = [
         ("USER", user_name, PALETTE["blue"]),
@@ -464,9 +478,12 @@ def render_dashboard_svg(username: str, metrics: dict, profile: dict) -> str:
         )
         sy += 24
 
-    # Right Pane: Code buffer card
+    # Right Pane: Translucent glass code buffer card
     parts.append(
-        f'  <rect x="430" y="52" width="408" height="182" rx="8" fill="{PALETTE["bg_dark"]}" stroke="{PALETTE["border"]}"/>'
+        '  <rect x="430" y="52" width="408" height="182" rx="8" fill="#0d0e17" fill-opacity="0.82" stroke="#c4b5fd" stroke-opacity="0.24"/>'
+    )
+    parts.append(
+        '  <rect x="430.5" y="52.5" width="407" height="181" rx="7.5" fill="url(#gw-glass-sheen)"/>'
     )
     parts.append(
         f'  <text x="446" y="72" class="mono" font-size="11" fill="{PALETTE["cyan"]}">~/{esc(handle)}/identity.lua</text>'
@@ -474,7 +491,7 @@ def render_dashboard_svg(username: str, metrics: dict, profile: dict) -> str:
     parts.append(
         f'  <text x="822" y="72" text-anchor="end" class="mono" font-size="11" fill="{PALETTE["muted"]}">lua &#8226; utf-8</text>'
     )
-    parts.append(f'  <line x1="446" y1="82" x2="822" y2="82" stroke="{PALETTE["border"]}"/>')
+    parts.append('  <line x1="446" y1="82" x2="822" y2="82" stroke="#c4b5fd" stroke-opacity="0.16"/>')
 
     # Highlighted line 2 background
     parts.append(
@@ -530,9 +547,12 @@ def render_dashboard_svg(username: str, metrics: dict, profile: dict) -> str:
         )
         cy += 20
 
-    # Right Pane: Commit waveform card
+    # Right Pane: Translucent glass commit waveform card
     parts.append(
-        f'  <rect x="430" y="246" width="408" height="84" rx="8" fill="{PALETTE["bg_dark"]}" stroke="{PALETTE["border"]}"/>'
+        '  <rect x="430" y="246" width="408" height="84" rx="8" fill="#0d0e17" fill-opacity="0.82" stroke="#c4b5fd" stroke-opacity="0.24"/>'
+    )
+    parts.append(
+        '  <rect x="430.5" y="246.5" width="407" height="83" rx="7.5" fill="url(#gw-glass-sheen)"/>'
     )
     parts.append(
         f'  <text x="446" y="266" class="mono" font-size="10.5" fill="{PALETTE["muted"]}">COMMIT_WAVEFORM // '
@@ -551,12 +571,15 @@ def render_dashboard_svg(username: str, metrics: dict, profile: dict) -> str:
     parts.append("  </g>")
 
     parts.append(render_lualine(height, "identity.lua", f"LSP: {lsp_list}", tools_list, str(metrics["clock"])))
+    parts.append(
+        f'  <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{height - 1}" rx="10" fill="none" stroke="url(#gw-frame-stroke)"/>'
+    )
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
 
 def render_stats_svg(username: str, metrics: dict, profile: dict) -> str:
-    """Render the detailed Tokyo Night Neovim telemetry buffer SVG."""
+    """Render the detailed Tokyo Night Neovim telemetry buffer SVG over Dusk Gradient Waves."""
     height = 282
     stack = profile["stack"]
     lsp_list = ", ".join(str(x) for x in stack.get("lsp", ["tsserver", "pyright", "gopls"]))[:28]
@@ -567,17 +590,21 @@ def render_stats_svg(username: str, metrics: dict, profile: dict) -> str:
     parts: list[str] = [
         f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" viewBox="0 0 {WIDTH} {height}" role="img" aria-label="Neovim Telemetry — {esc(username)}">
   <defs>
+{render_gradient_waves_defs(height)}
     <style>
       .mono {{ font-family: {FONT_MONO}; }}
     </style>
   </defs>
-  <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{height - 1}" rx="10" fill="{PALETTE['bg_main']}" stroke="{PALETTE['border']}"/>""",
+{render_gradient_waves_bg(height, phase_shift=1.35)}""",
         render_bufferline("telemetry.sh", username, diff_label),
     ]
 
-    # Left pane card
+    # Left translucent glass pane card
     parts.append(
-        f'  <rect x="22" y="50" width="376" height="186" rx="8" fill="{PALETTE["bg_dark"]}" stroke="{PALETTE["border"]}"/>'
+        '  <rect x="22" y="50" width="376" height="186" rx="8" fill="#0d0e17" fill-opacity="0.82" stroke="#c4b5fd" stroke-opacity="0.24"/>'
+    )
+    parts.append(
+        '  <rect x="22.5" y="50.5" width="375" height="185" rx="7.5" fill="url(#gw-glass-sheen)"/>'
     )
     parts.append(
         f'  <text x="38" y="72" class="mono" font-size="11.5" font-weight="700" '
@@ -587,7 +614,7 @@ def render_stats_svg(username: str, metrics: dict, profile: dict) -> str:
         f'  <text x="382" y="72" text-anchor="end" class="mono" font-size="10.5" '
         f'fill="{PALETTE["green"] if synced else PALETTE["orange"]}">{"SYNCED" if synced else "STANDBY"}</text>'
     )
-    parts.append(f'  <line x1="38" y1="82" x2="382" y2="82" stroke="{PALETTE["border"]}"/>')
+    parts.append('  <line x1="38" y1="82" x2="382" y2="82" stroke="#c4b5fd" stroke-opacity="0.16"/>')
 
     streak_val = f"{metrics['streak']}d" if synced else "--"
     longest_val = f"{metrics['longest_streak']}d" if synced else "--"
@@ -611,9 +638,12 @@ def render_stats_svg(username: str, metrics: dict, profile: dict) -> str:
         )
         ry += 20
 
-    # Right pane card
+    # Right translucent glass pane card
     parts.append(
-        f'  <rect x="414" y="50" width="424" height="186" rx="8" fill="{PALETTE["bg_dark"]}" stroke="{PALETTE["border"]}"/>'
+        '  <rect x="414" y="50" width="424" height="186" rx="8" fill="#0d0e17" fill-opacity="0.82" stroke="#c4b5fd" stroke-opacity="0.24"/>'
+    )
+    parts.append(
+        '  <rect x="414.5" y="50.5" width="423" height="185" rx="7.5" fill="url(#gw-glass-sheen)"/>'
     )
     parts.append(
         f'  <text x="430" y="72" class="mono" font-size="11.5" font-weight="700" '
@@ -623,7 +653,7 @@ def render_stats_svg(username: str, metrics: dict, profile: dict) -> str:
         f'  <text x="822" y="72" text-anchor="end" class="mono" font-size="10.5" '
         f'fill="{PALETTE["muted"]}">{esc(metrics["updated"])}</text>'
     )
-    parts.append(f'  <line x1="430" y1="82" x2="822" y2="82" stroke="{PALETTE["border"]}"/>')
+    parts.append('  <line x1="430" y1="82" x2="822" y2="82" stroke="#c4b5fd" stroke-opacity="0.16"/>')
 
     languages = metrics.get("languages", [])
     bar_max_w = 216
@@ -640,7 +670,7 @@ def render_stats_svg(username: str, metrics: dict, profile: dict) -> str:
             )
             parts.append(
                 f'  <rect x="558" y="{ly - 9}" width="{bar_max_w}" height="10" rx="3" '
-                f'fill="{PALETTE["bg_main"]}" stroke="{PALETTE["border"]}"/>'
+                f'fill="{PALETTE["bg_main"]}" fill-opacity="0.72" stroke="#c4b5fd" stroke-opacity="0.18"/>'
             )
             parts.append(
                 f'  <rect x="558" y="{ly - 9}" width="{fill_w}" height="10" rx="3" fill="{esc(color)}"/>'
@@ -658,7 +688,7 @@ def render_stats_svg(username: str, metrics: dict, profile: dict) -> str:
         )
         parts.append(
             f'  <rect x="432" y="106" width="388" height="74" rx="8" '
-            f'fill="{PALETTE["bg_main"]}" stroke="{PALETTE["border"]}" stroke-dasharray="4 4"/>'
+            f'fill="{PALETTE["bg_main"]}" fill-opacity="0.6" stroke="#c4b5fd" stroke-opacity="0.24" stroke-dasharray="4 4"/>'
         )
         parts.append(
             f'  <text x="448" y="136" class="mono" font-size="11.5" '
@@ -669,6 +699,9 @@ def render_stats_svg(username: str, metrics: dict, profile: dict) -> str:
         )
 
     parts.append(render_lualine(height, "telemetry.sh", f"LSP: {lsp_list}", tools_list, str(metrics["clock"])))
+    parts.append(
+        f'  <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{height - 1}" rx="10" fill="none" stroke="url(#gw-frame-stroke)"/>'
+    )
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
