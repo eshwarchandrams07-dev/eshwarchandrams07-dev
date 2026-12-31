@@ -9,6 +9,7 @@ on:
       - main
     paths:
       - ".github/workflows/update-profile.yml"
+      - "scripts/crt_theme.py"
       - "scripts/update_stats.py"
       - "profile.json"
       - "README.md"
@@ -42,8 +43,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            assets/snake-light.svg?palette=github-light&color_snake=%2316a34a
-            assets/snake-dark.svg?palette=github-dark&color_snake=%2300ff88
+            assets/snake-light.svg?palette=github-light&color_snake=%23c8462c&color_dots=%23ebedf0,%23f7dfb8,%23edb96d,%23d98132,%239c3c18
+            assets/snake-dark.svg?palette=github-dark&color_snake=%23e05b3c&color_dots=%23171312,%234a2214,%237d3518,%23bd6b2d,%23e6c38d
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

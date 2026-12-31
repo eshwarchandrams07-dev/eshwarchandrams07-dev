@@ -1,4 +1,4 @@
-"""Shared Tokyo Night Neovim / LazyVim SVG theme constants and helpers."""
+"""Shared Noir Ember Neovim / LazyVim SVG theme constants and helpers."""
 
 from __future__ import annotations
 
@@ -8,35 +8,38 @@ import math
 WIDTH = 860
 
 GRADIENT_WAVES_CONFIG = {
-    "preset": "Dusk",
-    "horizon_color": "#5227FF",
-    "wave_color": "#FF9FFC",
-    "crest_color": "#FFFFFF",
+    "preset": "Noir Ember",
+    "horizon_color": "#9c3518",
+    "wave_color": "#e0b882",
+    "crest_color": "#f5e8d3",
     "amplitude": 2.5,
     "swell": 35,
     "light_angle": 120,
     "speed": 0.4,
 }
 
+# Tuned to the profile avatar: night-obsidian hoodie, burnt-ember taillight bokeh,
+# champagne-gold chains & amber streetlight glow, and cool gunmetal-silver rim light.
 PALETTE = {
-    "bg_main": "#1a1b26",
-    "bg_dark": "#16161e",
-    "bg_highlight": "#1f2335",
-    "bg_active": "#24283b",
-    "border": "#292e42",
-    "border_active": "#3b4261",
-    "fg": "#c0caf5",
-    "fg_dim": "#a9b1d6",
-    "muted": "#565f89",
-    "line_nr": "#3b4261",
-    "blue": "#7aa2f7",
-    "cyan": "#7dcfff",
-    "green": "#9ece6a",
-    "purple": "#bb9af7",
-    "orange": "#ff9e64",
-    "teal": "#89ddff",
-    "red": "#f7768e",
-    "dark_ink": "#15161e",
+    "bg_main": "#141112",
+    "bg_dark": "#0d0a0c",
+    "bg_highlight": "#1d1718",
+    "bg_active": "#271f20",
+    "glass": "#0c090a",
+    "glass_border": "#e0c89e",
+    "border": "#332826",
+    "border_active": "#59453c",
+    "fg": "#efe5d6",
+    "fg_dim": "#c2b6a6",
+    "muted": "#8b7d70",
+    "line_nr": "#5e524a",
+    "gold": "#e6c38d",
+    "amber": "#e8924d",
+    "ember": "#d96245",
+    "silver": "#9eb0c4",
+    "sage": "#8fbe86",
+    "operator": "#d4b996",
+    "dark_ink": "#120c0a",
 }
 
 FONT_MONO = (
@@ -154,7 +157,7 @@ def _periodic_satin_band(
 
 
 def render_gradient_waves_defs(height: int) -> str:
-    """Render SVG <defs> and CSS keyframes for the React Bits Dusk Gradient Waves backdrop."""
+    """Render SVG <defs> and CSS keyframes for the Noir Ember Gradient Waves backdrop."""
     cfg = GRADIENT_WAVES_CONFIG
     horizon = cfg["horizon_color"]
     wave = cfg["wave_color"]
@@ -180,94 +183,94 @@ def render_gradient_waves_defs(height: int) -> str:
       <rect x="0.5" y="0.5" width="{WIDTH - 1}" height="{height - 1}" rx="10"/>
     </clipPath>
     <linearGradient id="gw-base" x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}">
-      <stop offset="0%" stop-color="#090418"/>
-      <stop offset="28%" stop-color="#220e61"/>
-      <stop offset="56%" stop-color="#35158c"/>
-      <stop offset="82%" stop-color="#190845"/>
-      <stop offset="100%" stop-color="#080316"/>
+      <stop offset="0%" stop-color="#09060b"/>
+      <stop offset="28%" stop-color="#220c0b"/>
+      <stop offset="56%" stop-color="#38140e"/>
+      <stop offset="82%" stop-color="#190e18"/>
+      <stop offset="100%" stop-color="#08060a"/>
     </linearGradient>
     <linearGradient id="gw-frame-stroke" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{wave}" stop-opacity="0.58"/>
-      <stop offset="48%" stop-color="{horizon}" stop-opacity="0.52"/>
-      <stop offset="100%" stop-color="{wave}" stop-opacity="0.48"/>
+      <stop offset="0%" stop-color="{wave}" stop-opacity="0.48"/>
+      <stop offset="50%" stop-color="{horizon}" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#8a9bb0" stop-opacity="0.44"/>
     </linearGradient>
     <radialGradient id="gw-haze-horizon" cx="0.24" cy="0.12" r="0.72">
-      <stop offset="0%" stop-color="{horizon}" stop-opacity="0.96"/>
-      <stop offset="42%" stop-color="#431bc9" stop-opacity="0.62"/>
-      <stop offset="100%" stop-color="#0c0420" stop-opacity="0"/>
+      <stop offset="0%" stop-color="{horizon}" stop-opacity="0.92"/>
+      <stop offset="42%" stop-color="#631a0f" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#0e0809" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="gw-haze-magenta" cx="0.80" cy="0.58" r="0.62">
-      <stop offset="0%" stop-color="{wave}" stop-opacity="0.72"/>
-      <stop offset="38%" stop-color="#9333ea" stop-opacity="0.48"/>
-      <stop offset="100%" stop-color="#140836" stop-opacity="0"/>
+    <radialGradient id="gw-haze-ember" cx="0.80" cy="0.58" r="0.62">
+      <stop offset="0%" stop-color="#b53319" stop-opacity="0.78"/>
+      <stop offset="40%" stop-color="#6b1a10" stop-opacity="0.50"/>
+      <stop offset="100%" stop-color="#14090a" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="gw-haze-left" cx="0.10" cy="0.86" r="0.58">
-      <stop offset="0%" stop-color="{wave}" stop-opacity="0.76"/>
-      <stop offset="36%" stop-color="{horizon}" stop-opacity="0.56"/>
-      <stop offset="100%" stop-color="#0b041c" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#536685" stop-opacity="0.52"/>
+      <stop offset="40%" stop-color="#1f2338" stop-opacity="0.40"/>
+      <stop offset="100%" stop-color="#0a080c" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="gw-haze-center" cx="0.56" cy="0.34" r="0.48">
-      <stop offset="0%" stop-color="{crest}" stop-opacity="0.26"/>
-      <stop offset="30%" stop-color="{wave}" stop-opacity="0.42"/>
+      <stop offset="0%" stop-color="{crest}" stop-opacity="0.18"/>
+      <stop offset="32%" stop-color="{wave}" stop-opacity="0.28"/>
       <stop offset="100%" stop-color="{horizon}" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="gw-fold-1" x1="0" y1="0" x2="0.18" y2="1">
-      <stop offset="0%" stop-color="#b87bff" stop-opacity="0"/>
-      <stop offset="8%" stop-color="#9b56ff" stop-opacity="0.82"/>
-      <stop offset="22%" stop-color="{horizon}" stop-opacity="0.94"/>
-      <stop offset="52%" stop-color="#2b1082" stop-opacity="0.98"/>
-      <stop offset="100%" stop-color="#0b041f" stop-opacity="1"/>
+      <stop offset="0%" stop-color="#e59a5c" stop-opacity="0"/>
+      <stop offset="8%" stop-color="#c4622d" stop-opacity="0.78"/>
+      <stop offset="22%" stop-color="{horizon}" stop-opacity="0.92"/>
+      <stop offset="52%" stop-color="#4a160e" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#100809" stop-opacity="1"/>
     </linearGradient>
     <linearGradient id="gw-fold-2" x1="0.12" y1="0" x2="0.04" y2="1">
       <stop offset="0%" stop-color="{wave}" stop-opacity="0"/>
-      <stop offset="7%" stop-color="{wave}" stop-opacity="0.78"/>
-      <stop offset="18%" stop-color="#b866ff" stop-opacity="0.92"/>
-      <stop offset="38%" stop-color="{horizon}" stop-opacity="0.95"/>
-      <stop offset="70%" stop-color="#210c66" stop-opacity="0.98"/>
-      <stop offset="100%" stop-color="#0a031c" stop-opacity="1"/>
+      <stop offset="7%" stop-color="{wave}" stop-opacity="0.68"/>
+      <stop offset="18%" stop-color="#c47a3e" stop-opacity="0.88"/>
+      <stop offset="38%" stop-color="#7a2512" stop-opacity="0.94"/>
+      <stop offset="70%" stop-color="#33110d" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#0d0709" stop-opacity="1"/>
     </linearGradient>
     <linearGradient id="gw-fold-3" x1="0.15" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffd9fe" stop-opacity="0"/>
-      <stop offset="7%" stop-color="{wave}" stop-opacity="0.88"/>
-      <stop offset="18%" stop-color="#a855f7" stop-opacity="0.92"/>
-      <stop offset="46%" stop-color="{horizon}" stop-opacity="0.96"/>
-      <stop offset="80%" stop-color="#170848" stop-opacity="0.99"/>
-      <stop offset="100%" stop-color="#080316" stop-opacity="1"/>
+      <stop offset="0%" stop-color="{crest}" stop-opacity="0"/>
+      <stop offset="7%" stop-color="{wave}" stop-opacity="0.72"/>
+      <stop offset="18%" stop-color="#b85928" stop-opacity="0.90"/>
+      <stop offset="46%" stop-color="#6e2112" stop-opacity="0.95"/>
+      <stop offset="80%" stop-color="#220e0d" stop-opacity="0.99"/>
+      <stop offset="100%" stop-color="#0b0709" stop-opacity="1"/>
     </linearGradient>
     <linearGradient id="gw-fold-4" x1="0" y1="0" x2="0.14" y2="1">
-      <stop offset="0%" stop-color="#d285ff" stop-opacity="0"/>
-      <stop offset="8%" stop-color="#a855f7" stop-opacity="0.86"/>
-      <stop offset="26%" stop-color="{horizon}" stop-opacity="0.94"/>
-      <stop offset="58%" stop-color="#280e75" stop-opacity="0.98"/>
-      <stop offset="100%" stop-color="#09031a" stop-opacity="1"/>
+      <stop offset="0%" stop-color="#d4955a" stop-opacity="0"/>
+      <stop offset="8%" stop-color="#9e391b" stop-opacity="0.80"/>
+      <stop offset="26%" stop-color="#541911" stop-opacity="0.92"/>
+      <stop offset="58%" stop-color="#221118" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#0b080d" stop-opacity="1"/>
     </linearGradient>
     <linearGradient id="gw-fold-5" x1="0.08" y1="0" x2="0.04" y2="1">
       <stop offset="0%" stop-color="{crest}" stop-opacity="0"/>
-      <stop offset="10%" stop-color="{wave}" stop-opacity="0.88"/>
-      <stop offset="26%" stop-color="#a855f7" stop-opacity="0.90"/>
-      <stop offset="58%" stop-color="#4319cc" stop-opacity="0.96"/>
-      <stop offset="100%" stop-color="#0d0528" stop-opacity="1"/>
+      <stop offset="10%" stop-color="{wave}" stop-opacity="0.66"/>
+      <stop offset="26%" stop-color="#9f411e" stop-opacity="0.86"/>
+      <stop offset="58%" stop-color="#43150e" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#0f090c" stop-opacity="1"/>
     </linearGradient>
     <linearGradient id="gw-sheen-band" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="{crest}" stop-opacity="0"/>
-      <stop offset="34%" stop-color="{crest}" stop-opacity="0.46"/>
-      <stop offset="54%" stop-color="{wave}" stop-opacity="0.52"/>
+      <stop offset="34%" stop-color="{crest}" stop-opacity="0.34"/>
+      <stop offset="54%" stop-color="{wave}" stop-opacity="0.40"/>
       <stop offset="100%" stop-color="{horizon}" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="gw-ao-shadow" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#060211" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#060211" stop-opacity="0.82"/>
+      <stop offset="0%" stop-color="#070506" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#070506" stop-opacity="0.86"/>
     </linearGradient>
     <linearGradient id="gw-vignette" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#090414" stop-opacity="0.22"/>
-      <stop offset="22%" stop-color="#090414" stop-opacity="0"/>
-      <stop offset="78%" stop-color="#090414" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#090414" stop-opacity="0.22"/>
+      <stop offset="0%" stop-color="#080607" stop-opacity="0.28"/>
+      <stop offset="22%" stop-color="#080607" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#080607" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#080607" stop-opacity="0.28"/>
     </linearGradient>
     <linearGradient id="gw-glass-sheen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ede4ff" stop-opacity="0.07"/>
-      <stop offset="28%" stop-color="#ede4ff" stop-opacity="0.015"/>
-      <stop offset="100%" stop-color="#090414" stop-opacity="0.05"/>
+      <stop offset="0%" stop-color="#f5e8d3" stop-opacity="0.06"/>
+      <stop offset="28%" stop-color="#f5e8d3" stop-opacity="0.015"/>
+      <stop offset="100%" stop-color="#090709" stop-opacity="0.06"/>
     </linearGradient>
     <filter id="gw-soft" x="-10%" y="-60%" width="120%" height="220%">
       <feGaussianBlur stdDeviation="14"/>
@@ -308,7 +311,7 @@ def render_gradient_waves_defs(height: int) -> str:
 
 
 def render_gradient_waves_bg(height: int, phase_shift: float = 0.0) -> str:
-    """Render rolling sculpted satin Dusk Gradient Waves layers inside the clipped frame."""
+    """Render rolling sculpted satin Noir Ember Gradient Waves layers inside the clipped frame."""
     cfg = GRADIENT_WAVES_CONFIG
     period = float(WIDTH)
     # Scale wave height from amplitude (2.5) and swell (35) relative to canvas height
@@ -390,13 +393,13 @@ def render_gradient_waves_bg(height: int, phase_shift: float = 0.0) -> str:
         f'    <rect x="0" y="0" width="{WIDTH}" height="{height}" fill="url(#gw-base)"/>',
         '    <g class="gw-aura">',
         f'      <ellipse cx="{WIDTH * 0.28:.0f}" cy="{height * 0.14:.0f}" rx="{WIDTH * 0.56:.0f}" ry="{height * 0.62:.0f}" fill="url(#gw-haze-horizon)"/>',
-        f'      <ellipse cx="{WIDTH * 0.82:.0f}" cy="{height * 0.66:.0f}" rx="{WIDTH * 0.46:.0f}" ry="{height * 0.58:.0f}" fill="url(#gw-haze-magenta)"/>',
+        f'      <ellipse cx="{WIDTH * 0.82:.0f}" cy="{height * 0.66:.0f}" rx="{WIDTH * 0.46:.0f}" ry="{height * 0.58:.0f}" fill="url(#gw-haze-ember)"/>',
         f'      <ellipse cx="{WIDTH * 0.14:.0f}" cy="{height * 0.88:.0f}" rx="{WIDTH * 0.44:.0f}" ry="{height * 0.50:.0f}" fill="url(#gw-haze-left)"/>',
         f'      <ellipse cx="{WIDTH * 0.52:.0f}" cy="{height * 0.34:.0f}" rx="{WIDTH * 0.42:.0f}" ry="{height * 0.40:.0f}" fill="url(#gw-haze-center)"/>',
         "    </g>",
     ]
 
-    # Tilted slightly to echo the diagonal sunlit drape of the Dusk hero shot
+    # Tilted slightly for diagonal sculpted satin sheen matching the night-street lighting
     tilt_deg = -4.5
     for idx, (y_frac, harmonics, grad_id, layer_cls, swell_cls, sheen_thick, crest_op) in enumerate(folds):
         base_y = height * y_frac

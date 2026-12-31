@@ -1,4 +1,4 @@
-"""Self-hosted GitHub GraphQL telemetry fetcher and Tokyo Night Neovim SVG renderer."""
+"""Self-hosted GitHub GraphQL telemetry fetcher and Noir Ember Neovim SVG renderer."""
 
 from __future__ import annotations
 
@@ -190,7 +190,7 @@ def parse_metrics(user: dict) -> dict:
             name = lang_node.get("name")
             if not name or size <= 0:
                 continue
-            entry = lang_bytes.setdefault(name, {"bytes": 0, "color": lang_node.get("color") or PALETTE["blue"]})
+            entry = lang_bytes.setdefault(name, {"bytes": 0, "color": lang_node.get("color") or PALETTE["gold"]})
             entry["bytes"] += size
 
     total_lang_bytes = sum(v["bytes"] for v in lang_bytes.values())
@@ -263,39 +263,41 @@ def build_wave_path(origin_x: int, center_y: int, period: int, cycles: int, amp:
 def render_bufferline(active_tab: str, handle: str, diff_label: str) -> str:
     """Render the translucent glass Neovim top bufferline tab bar."""
     tabs = [
-        ("identity.lua", PALETTE["blue"], 124),
-        ("currently.lua", PALETTE["green"], 130),
-        ("stack.lua", PALETTE["purple"], 108),
-        ("telemetry.sh", PALETTE["orange"], 122),
+        ("identity.lua", PALETTE["gold"], 124),
+        ("currently.lua", PALETTE["sage"], 130),
+        ("stack.lua", PALETTE["ember"], 108),
+        ("telemetry.sh", PALETTE["amber"], 122),
     ]
     parts: list[str] = [
-        f'  <path d="M 1 10 A 9 9 0 0 1 10 1 L {WIDTH - 10} 1 A 9 9 0 0 1 {WIDTH - 1} 10 L {WIDTH - 1} 35 L 1 35 Z" fill="#0d0e17" fill-opacity="0.78"/>',
-        f'  <line x1="1" y1="35" x2="{WIDTH - 1}" y2="35" stroke="#c4b5fd" stroke-opacity="0.18"/>',
+        f'  <path d="M 1 10 A 9 9 0 0 1 10 1 L {WIDTH - 10} 1 A 9 9 0 0 1 {WIDTH - 1} 10 L {WIDTH - 1} 35 L 1 35 Z" fill="{PALETTE["glass"]}" fill-opacity="0.80"/>',
+        f'  <line x1="1" y1="35" x2="{WIDTH - 1}" y2="35" stroke="{PALETTE["glass_border"]}" stroke-opacity="0.18"/>',
     ]
     cx = 1
     for name, dot_color, tab_w in tabs:
         is_active = name == active_tab
         if is_active:
             parts.append(
-                f'  <rect x="{cx}" y="1" width="{tab_w}" height="34" fill="{PALETTE["bg_main"]}" fill-opacity="0.62"/>'
+                f'  <rect x="{cx}" y="1" width="{tab_w}" height="34" fill="{PALETTE["bg_main"]}" fill-opacity="0.66"/>'
             )
-            parts.append(f'  <rect x="{cx}" y="1" width="{tab_w}" height="2.5" fill="{PALETTE["blue"]}"/>')
+            parts.append(f'  <rect x="{cx}" y="1" width="{tab_w}" height="2.5" fill="{PALETTE["gold"]}"/>')
         parts.append(f'  <circle cx="{cx + 16}" cy="18" r="3.5" fill="{dot_color}"/>')
         txt_fill = PALETTE["fg"] if is_active else PALETTE["fg_dim"]
-        txt_op = "" if is_active else ' fill-opacity="0.62"'
+        txt_op = "" if is_active else ' fill-opacity="0.68"'
         parts.append(
             f'  <text x="{cx + 28}" y="22" class="mono" font-size="11.5" fill="{txt_fill}"{txt_op}>{esc(name)}</text>'
         )
         cx += tab_w
-        parts.append(f'  <line x1="{cx}" y1="1" x2="{cx}" y2="35" stroke="#c4b5fd" stroke-opacity="0.14"/>')
+        parts.append(
+            f'  <line x1="{cx}" y1="1" x2="{cx}" y2="35" stroke="{PALETTE["glass_border"]}" stroke-opacity="0.14"/>'
+        )
 
     parts.append(
         f'  <text x="{WIDTH - 242}" y="22" text-anchor="end" class="mono" font-size="11" '
-        f'fill="{PALETTE["green"]}">{esc(diff_label)}</text>'
+        f'fill="{PALETTE["sage"]}">{esc(diff_label)}</text>'
     )
     parts.append(
         f'  <text x="{WIDTH - 14}" y="22" text-anchor="end" class="mono" font-size="11" '
-        f'fill="{PALETTE["blue"]}">LazyVim // {esc(handle)}</text>'
+        f'fill="{PALETTE["gold"]}">LazyVim // {esc(handle)}</text>'
     )
     return "\n".join(parts)
 
@@ -304,16 +306,16 @@ def render_lualine(height: int, active_file: str, lsp_text: str, tools_text: str
     """Render the translucent glass Neovim bottom lualine bar."""
     top_y = height - 31
     text_y = height - 11
-    return f"""  <path d="M 1 {top_y} L {WIDTH - 1} {top_y} L {WIDTH - 1} {height - 10} A 9 9 0 0 1 {WIDTH - 10} {height - 1} L 10 {height - 1} A 9 9 0 0 1 1 {height - 10} Z" fill="#0d0e17" fill-opacity="0.82"/>
-  <line x1="1" y1="{top_y}" x2="{WIDTH - 1}" y2="{top_y}" stroke="#c4b5fd" stroke-opacity="0.18"/>
-  <path d="M 1 {top_y + 1} L 70 {top_y + 1} L 70 {height - 1} L 10 {height - 1} A 9 9 0 0 1 1 {height - 10} Z" fill="{PALETTE['blue']}" fill-opacity="0.94"/>
+    return f"""  <path d="M 1 {top_y} L {WIDTH - 1} {top_y} L {WIDTH - 1} {height - 10} A 9 9 0 0 1 {WIDTH - 10} {height - 1} L 10 {height - 1} A 9 9 0 0 1 1 {height - 10} Z" fill="{PALETTE['glass']}" fill-opacity="0.84"/>
+  <line x1="1" y1="{top_y}" x2="{WIDTH - 1}" y2="{top_y}" stroke="{PALETTE['glass_border']}" stroke-opacity="0.18"/>
+  <path d="M 1 {top_y + 1} L 70 {top_y + 1} L 70 {height - 1} L 10 {height - 1} A 9 9 0 0 1 1 {height - 10} Z" fill="{PALETTE['gold']}" fill-opacity="0.94"/>
   <text x="35" y="{text_y}" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="{PALETTE['dark_ink']}">NORMAL</text>
-  <rect x="70" y="{top_y + 1}" width="76" height="30" fill="{PALETTE['border']}" fill-opacity="0.72"/>
-  <text x="108" y="{text_y}" text-anchor="middle" class="mono" font-size="11" fill="{PALETTE['purple']}">&#9095; main</text>
+  <rect x="70" y="{top_y + 1}" width="76" height="30" fill="{PALETTE['border']}" fill-opacity="0.78"/>
+  <text x="108" y="{text_y}" text-anchor="middle" class="mono" font-size="11" fill="{PALETTE['ember']}">&#9095; main</text>
   <text x="160" y="{text_y}" class="mono" font-size="11" fill="{PALETTE['fg_dim']}">{esc(active_file)}</text>
-  <text x="548" y="{text_y}" text-anchor="end" class="mono" font-size="11" fill="{PALETTE['cyan']}">{esc(lsp_text)}</text>
-  <text x="750" y="{text_y}" text-anchor="end" class="mono" font-size="11" fill="{PALETTE['green']}">{esc(tools_text)}</text>
-  <path d="M 766 {top_y + 1} L {WIDTH - 1} {top_y + 1} L {WIDTH - 1} {height - 10} A 9 9 0 0 1 {WIDTH - 10} {height - 1} L 766 {height - 1} Z" fill="{PALETTE['blue']}" fill-opacity="0.94"/>
+  <text x="548" y="{text_y}" text-anchor="end" class="mono" font-size="11" fill="{PALETTE['silver']}">{esc(lsp_text)}</text>
+  <text x="750" y="{text_y}" text-anchor="end" class="mono" font-size="11" fill="{PALETTE['sage']}">{esc(tools_text)}</text>
+  <path d="M 766 {top_y + 1} L {WIDTH - 1} {top_y + 1} L {WIDTH - 1} {height - 10} A 9 9 0 0 1 {WIDTH - 10} {height - 1} L 766 {height - 1} Z" fill="{PALETTE['gold']}" fill-opacity="0.94"/>
   <text x="813" y="{text_y}" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="{PALETTE['dark_ink']}">{esc(clock_text)}</text>"""
 
 
@@ -322,8 +324,8 @@ def render_ansi_shadow_logo(origin_x: int, origin_y: int) -> str:
     cw = 7.0
     ch = 13.0
     d = 1.4
-    fill_color = "#a61414"
-    shadow_color = "#5c1111"
+    fill_color = "url(#logo-amber-ember)"
+    shadow_color = "#5c2012"
 
     blocks: list[str] = []
     shadows: list[str] = []
@@ -384,7 +386,7 @@ def render_ansi_shadow_logo(origin_x: int, origin_y: int) -> str:
 
 
 def render_dashboard_svg(username: str, metrics: dict, profile: dict) -> str:
-    """Render Tokyo Night Neovim Dashboard SVG with crisp vector wordmark & live waveform."""
+    """Render Noir Ember Neovim Dashboard SVG with crisp vector wordmark & live waveform."""
     height = 376
     identity = profile["identity"]
     currently = profile["currently"]
@@ -413,6 +415,11 @@ def render_dashboard_svg(username: str, metrics: dict, profile: dict) -> str:
         f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" viewBox="0 0 {WIDTH} {height}" role="img" aria-label="Neovim Dashboard — {esc(handle)}">
   <defs>
 {render_gradient_waves_defs(height)}
+    <linearGradient id="logo-amber-ember" gradientUnits="userSpaceOnUse" x1="0" y1="86" x2="0" y2="164">
+      <stop offset="0%" stop-color="#f3d9a8"/>
+      <stop offset="52%" stop-color="#e08e45"/>
+      <stop offset="100%" stop-color="#b84426"/>
+    </linearGradient>
     <clipPath id="wave-clip">
       <rect x="446" y="276" width="376" height="48"/>
     </clipPath>
@@ -441,7 +448,7 @@ def render_dashboard_svg(username: str, metrics: dict, profile: dict) -> str:
 
     # Left Pane: Translucent glass card + crisp vector wordmark + Telescope prompt + session metadata
     parts.append(
-        '  <rect x="22" y="52" width="388" height="278" rx="8" fill="#0d0e17" fill-opacity="0.82" stroke="#c4b5fd" stroke-opacity="0.24"/>'
+        f'  <rect x="22" y="52" width="388" height="278" rx="8" fill="{PALETTE["glass"]}" fill-opacity="0.84" stroke="{PALETTE["glass_border"]}" stroke-opacity="0.22"/>'
     )
     parts.append(
         '  <rect x="22.5" y="52.5" width="387" height="277" rx="7.5" fill="url(#gw-glass-sheen)"/>'
@@ -451,22 +458,24 @@ def render_dashboard_svg(username: str, metrics: dict, profile: dict) -> str:
     )
     parts.append(render_ansi_shadow_logo(origin_x=41, origin_y=86))
     parts.append(
-        f'  <text x="42" y="182" class="mono" font-size="11.5" fill="{PALETTE["green"]}">:Telescope</text>'
+        f'  <text x="42" y="182" class="mono" font-size="11.5" fill="{PALETTE["sage"]}">:Telescope</text>'
     )
     parts.append(
         f'  <text x="118" y="182" class="mono" font-size="11.5" fill="{PALETTE["fg"]}">find_files --profile={esc(user_name.lower())}</text>'
     )
     cursor_x = 118 + int((21 + len(user_name)) * 6.9) + 4
     parts.append(
-        f'  <rect x="{min(cursor_x, 392)}" y="171" width="7" height="13" fill="{PALETTE["blue"]}" class="nvim-cursor"/>'
+        f'  <rect x="{min(cursor_x, 392)}" y="171" width="7" height="13" fill="{PALETTE["gold"]}" class="nvim-cursor"/>'
     )
-    parts.append('  <line x1="42" y1="202" x2="390" y2="202" stroke="#c4b5fd" stroke-opacity="0.16" stroke-dasharray="4 4"/>')
+    parts.append(
+        f'  <line x1="42" y1="202" x2="390" y2="202" stroke="{PALETTE["glass_border"]}" stroke-opacity="0.16" stroke-dasharray="4 4"/>'
+    )
 
     session_rows = [
-        ("USER", user_name, PALETTE["blue"]),
-        ("EDITOR", editor_str, PALETTE["purple"]),
-        ("STATUS", status_str, PALETTE["green"]),
-        ("NAV", "Use interactive buttons below", PALETTE["cyan"]),
+        ("USER", user_name, PALETTE["gold"]),
+        ("EDITOR", editor_str, PALETTE["ember"]),
+        ("STATUS", status_str, PALETTE["sage"]),
+        ("NAV", "Use interactive buttons below", PALETTE["silver"]),
     ]
     sy = 226
     for skey, sval, scolor in session_rows:
@@ -480,49 +489,51 @@ def render_dashboard_svg(username: str, metrics: dict, profile: dict) -> str:
 
     # Right Pane: Translucent glass code buffer card
     parts.append(
-        '  <rect x="430" y="52" width="408" height="182" rx="8" fill="#0d0e17" fill-opacity="0.82" stroke="#c4b5fd" stroke-opacity="0.24"/>'
+        f'  <rect x="430" y="52" width="408" height="182" rx="8" fill="{PALETTE["glass"]}" fill-opacity="0.84" stroke="{PALETTE["glass_border"]}" stroke-opacity="0.22"/>'
     )
     parts.append(
         '  <rect x="430.5" y="52.5" width="407" height="181" rx="7.5" fill="url(#gw-glass-sheen)"/>'
     )
     parts.append(
-        f'  <text x="446" y="72" class="mono" font-size="11" fill="{PALETTE["cyan"]}">~/{esc(handle)}/identity.lua</text>'
+        f'  <text x="446" y="72" class="mono" font-size="11" fill="{PALETTE["silver"]}">~/{esc(handle)}/identity.lua</text>'
     )
     parts.append(
         f'  <text x="822" y="72" text-anchor="end" class="mono" font-size="11" fill="{PALETTE["muted"]}">lua &#8226; utf-8</text>'
     )
-    parts.append('  <line x1="446" y1="82" x2="822" y2="82" stroke="#c4b5fd" stroke-opacity="0.16"/>')
+    parts.append(
+        f'  <line x1="446" y1="82" x2="822" y2="82" stroke="{PALETTE["glass_border"]}" stroke-opacity="0.16"/>'
+    )
 
     # Highlighted line 2 background
     parts.append(
-        f'  <rect x="440" y="108" width="388" height="19" rx="4" fill="{PALETTE["blue"]}" fill-opacity="0.11"/>'
+        f'  <rect x="440" y="108" width="388" height="19" rx="4" fill="{PALETTE["gold"]}" fill-opacity="0.11"/>'
     )
 
     code_rows = [
         (
             1,
             False,
-            f'<tspan fill="{PALETTE["purple"]}">local</tspan> <tspan fill="{PALETTE["blue"]}">profile</tspan> <tspan fill="{PALETTE["teal"]}">=</tspan> <tspan fill="{PALETTE["fg"]}">{{</tspan>',
+            f'<tspan fill="{PALETTE["ember"]}">local</tspan> <tspan fill="{PALETTE["gold"]}">profile</tspan> <tspan fill="{PALETTE["operator"]}">=</tspan> <tspan fill="{PALETTE["fg"]}">{{</tspan>',
         ),
         (
             2,
             True,
-            f'  <tspan fill="{PALETTE["purple"]}">user</tspan> <tspan fill="{PALETTE["teal"]}">=</tspan> <tspan fill="{PALETTE["green"]}">"{esc(user_name)}"</tspan><tspan fill="{PALETTE["fg"]}">,</tspan>',
+            f'  <tspan fill="{PALETTE["ember"]}">user</tspan> <tspan fill="{PALETTE["operator"]}">=</tspan> <tspan fill="{PALETTE["sage"]}">"{esc(user_name)}"</tspan><tspan fill="{PALETTE["fg"]}">,</tspan>',
         ),
         (
             3,
             False,
-            f'  <tspan fill="{PALETTE["purple"]}">handle</tspan> <tspan fill="{PALETTE["teal"]}">=</tspan> <tspan fill="{PALETTE["green"]}">"{esc(handle)}"</tspan><tspan fill="{PALETTE["fg"]}">,</tspan>',
+            f'  <tspan fill="{PALETTE["ember"]}">handle</tspan> <tspan fill="{PALETTE["operator"]}">=</tspan> <tspan fill="{PALETTE["sage"]}">"{esc(handle)}"</tspan><tspan fill="{PALETTE["fg"]}">,</tspan>',
         ),
         (
             4,
             False,
-            f'  <tspan fill="{PALETTE["purple"]}">role</tspan> <tspan fill="{PALETTE["teal"]}">=</tspan> <tspan fill="{PALETTE["green"]}">"{esc(role)}"</tspan><tspan fill="{PALETTE["fg"]}">,</tspan>',
+            f'  <tspan fill="{PALETTE["ember"]}">role</tspan> <tspan fill="{PALETTE["operator"]}">=</tspan> <tspan fill="{PALETTE["sage"]}">"{esc(role)}"</tspan><tspan fill="{PALETTE["fg"]}">,</tspan>',
         ),
         (
             5,
             False,
-            f'  <tspan fill="{PALETTE["purple"]}">location</tspan> <tspan fill="{PALETTE["teal"]}">=</tspan> <tspan fill="{PALETTE["green"]}">"{esc(location)}"</tspan><tspan fill="{PALETTE["fg"]}">,</tspan>',
+            f'  <tspan fill="{PALETTE["ember"]}">location</tspan> <tspan fill="{PALETTE["operator"]}">=</tspan> <tspan fill="{PALETTE["sage"]}">"{esc(location)}"</tspan><tspan fill="{PALETTE["fg"]}">,</tspan>',
         ),
         (
             6,
@@ -537,7 +548,7 @@ def render_dashboard_svg(username: str, metrics: dict, profile: dict) -> str:
     ]
     cy = 101
     for ln, is_hl, content_svg in code_rows:
-        ln_color = PALETTE["blue"] if is_hl else PALETTE["line_nr"]
+        ln_color = PALETTE["gold"] if is_hl else PALETTE["line_nr"]
         ln_weight = ' font-weight="700"' if is_hl else ""
         parts.append(
             f'  <text x="462" y="{cy}" text-anchor="end" class="mono" font-size="11"{ln_weight} fill="{ln_color}">{ln}</text>'
@@ -549,24 +560,24 @@ def render_dashboard_svg(username: str, metrics: dict, profile: dict) -> str:
 
     # Right Pane: Translucent glass commit waveform card
     parts.append(
-        '  <rect x="430" y="246" width="408" height="84" rx="8" fill="#0d0e17" fill-opacity="0.82" stroke="#c4b5fd" stroke-opacity="0.24"/>'
+        f'  <rect x="430" y="246" width="408" height="84" rx="8" fill="{PALETTE["glass"]}" fill-opacity="0.84" stroke="{PALETTE["glass_border"]}" stroke-opacity="0.22"/>'
     )
     parts.append(
         '  <rect x="430.5" y="246.5" width="407" height="83" rx="7.5" fill="url(#gw-glass-sheen)"/>'
     )
     parts.append(
         f'  <text x="446" y="266" class="mono" font-size="10.5" fill="{PALETTE["muted"]}">COMMIT_WAVEFORM // '
-        f'<tspan fill="{PALETTE["green"]}" font-weight="700">{"LIVE" if synced else "READY"}</tspan></text>'
+        f'<tspan fill="{PALETTE["sage"]}" font-weight="700">{"LIVE" if synced else "READY"}</tspan></text>'
     )
     parts.append(
         f'  <text x="822" y="266" text-anchor="end" class="mono" font-size="10.5" fill="{PALETTE["muted"]}">{esc(wave_meta)}</text>'
     )
     parts.append('  <g clip-path="url(#wave-clip)">')
     parts.append(
-        f'    <path d="{wave1}" fill="none" stroke="{PALETTE["blue"]}" stroke-width="1.8" class="wave-a"/>'
+        f'    <path d="{wave1}" fill="none" stroke="{PALETTE["gold"]}" stroke-width="1.8" class="wave-a"/>'
     )
     parts.append(
-        f'    <path d="{wave2}" fill="none" stroke="{PALETTE["green"]}" stroke-opacity="0.58" stroke-width="1.3" class="wave-b"/>'
+        f'    <path d="{wave2}" fill="none" stroke="{PALETTE["silver"]}" stroke-opacity="0.62" stroke-width="1.3" class="wave-b"/>'
     )
     parts.append("  </g>")
 
@@ -579,7 +590,7 @@ def render_dashboard_svg(username: str, metrics: dict, profile: dict) -> str:
 
 
 def render_stats_svg(username: str, metrics: dict, profile: dict) -> str:
-    """Render the detailed Tokyo Night Neovim telemetry buffer SVG over Dusk Gradient Waves."""
+    """Render the detailed Noir Ember Neovim telemetry buffer SVG over Noir Ember waves."""
     height = 282
     stack = profile["stack"]
     lsp_list = ", ".join(str(x) for x in stack.get("lsp", ["tsserver", "pyright", "gopls"]))[:28]
@@ -601,29 +612,31 @@ def render_stats_svg(username: str, metrics: dict, profile: dict) -> str:
 
     # Left translucent glass pane card
     parts.append(
-        '  <rect x="22" y="50" width="376" height="186" rx="8" fill="#0d0e17" fill-opacity="0.82" stroke="#c4b5fd" stroke-opacity="0.24"/>'
+        f'  <rect x="22" y="50" width="376" height="186" rx="8" fill="{PALETTE["glass"]}" fill-opacity="0.84" stroke="{PALETTE["glass_border"]}" stroke-opacity="0.22"/>'
     )
     parts.append(
         '  <rect x="22.5" y="50.5" width="375" height="185" rx="7.5" fill="url(#gw-glass-sheen)"/>'
     )
     parts.append(
         f'  <text x="38" y="72" class="mono" font-size="11.5" font-weight="700" '
-        f'fill="{PALETTE["blue"]}">SYSTEM_TELEMETRY</text>'
+        f'fill="{PALETTE["gold"]}">SYSTEM_TELEMETRY</text>'
     )
     parts.append(
         f'  <text x="382" y="72" text-anchor="end" class="mono" font-size="10.5" '
-        f'fill="{PALETTE["green"] if synced else PALETTE["orange"]}">{"SYNCED" if synced else "STANDBY"}</text>'
+        f'fill="{PALETTE["sage"] if synced else PALETTE["amber"]}">{"SYNCED" if synced else "STANDBY"}</text>'
     )
-    parts.append('  <line x1="38" y1="82" x2="382" y2="82" stroke="#c4b5fd" stroke-opacity="0.16"/>')
+    parts.append(
+        f'  <line x1="38" y1="82" x2="382" y2="82" stroke="{PALETTE["glass_border"]}" stroke-opacity="0.16"/>'
+    )
 
     streak_val = f"{metrics['streak']}d" if synced else "--"
     longest_val = f"{metrics['longest_streak']}d" if synced else "--"
     rows = [
-        ("PUBLIC REPOS", metrics["repos"], PALETTE["cyan"]),
-        ("TOTAL STARS", metrics["stars"], PALETTE["orange"]),
-        ("CONTRIBS (1Y)", metrics["contributions"], PALETTE["green"]),
-        ("CURRENT STREAK", streak_val, PALETTE["purple"]),
-        ("LONGEST STREAK", longest_val, PALETTE["blue"]),
+        ("PUBLIC REPOS", metrics["repos"], PALETTE["silver"]),
+        ("TOTAL STARS", metrics["stars"], PALETTE["amber"]),
+        ("CONTRIBS (1Y)", metrics["contributions"], PALETTE["sage"]),
+        ("CURRENT STREAK", streak_val, PALETTE["ember"]),
+        ("LONGEST STREAK", longest_val, PALETTE["gold"]),
         ("PRS & ISSUES", metrics["prs_issues"], PALETTE["fg"]),
         ("FOLLOWERS", metrics["followers"], PALETTE["fg"]),
     ]
@@ -640,20 +653,22 @@ def render_stats_svg(username: str, metrics: dict, profile: dict) -> str:
 
     # Right translucent glass pane card
     parts.append(
-        '  <rect x="414" y="50" width="424" height="186" rx="8" fill="#0d0e17" fill-opacity="0.82" stroke="#c4b5fd" stroke-opacity="0.24"/>'
+        f'  <rect x="414" y="50" width="424" height="186" rx="8" fill="{PALETTE["glass"]}" fill-opacity="0.84" stroke="{PALETTE["glass_border"]}" stroke-opacity="0.22"/>'
     )
     parts.append(
         '  <rect x="414.5" y="50.5" width="423" height="185" rx="7.5" fill="url(#gw-glass-sheen)"/>'
     )
     parts.append(
         f'  <text x="430" y="72" class="mono" font-size="11.5" font-weight="700" '
-        f'fill="{PALETTE["cyan"]}">TOP_LANGUAGES.LUA</text>'
+        f'fill="{PALETTE["silver"]}">TOP_LANGUAGES.LUA</text>'
     )
     parts.append(
         f'  <text x="822" y="72" text-anchor="end" class="mono" font-size="10.5" '
         f'fill="{PALETTE["muted"]}">{esc(metrics["updated"])}</text>'
     )
-    parts.append('  <line x1="430" y1="82" x2="822" y2="82" stroke="#c4b5fd" stroke-opacity="0.16"/>')
+    parts.append(
+        f'  <line x1="430" y1="82" x2="822" y2="82" stroke="{PALETTE["glass_border"]}" stroke-opacity="0.16"/>'
+    )
 
     languages = metrics.get("languages", [])
     bar_max_w = 216
@@ -670,7 +685,7 @@ def render_stats_svg(username: str, metrics: dict, profile: dict) -> str:
             )
             parts.append(
                 f'  <rect x="558" y="{ly - 9}" width="{bar_max_w}" height="10" rx="3" '
-                f'fill="{PALETTE["bg_main"]}" fill-opacity="0.72" stroke="#c4b5fd" stroke-opacity="0.18"/>'
+                f'fill="{PALETTE["bg_main"]}" fill-opacity="0.72" stroke="{PALETTE["glass_border"]}" stroke-opacity="0.18"/>'
             )
             parts.append(
                 f'  <rect x="558" y="{ly - 9}" width="{fill_w}" height="10" rx="3" fill="{esc(color)}"/>'
@@ -688,11 +703,11 @@ def render_stats_svg(username: str, metrics: dict, profile: dict) -> str:
         )
         parts.append(
             f'  <rect x="432" y="106" width="388" height="74" rx="8" '
-            f'fill="{PALETTE["bg_main"]}" fill-opacity="0.6" stroke="#c4b5fd" stroke-opacity="0.24" stroke-dasharray="4 4"/>'
+            f'fill="{PALETTE["bg_main"]}" fill-opacity="0.6" stroke="{PALETTE["glass_border"]}" stroke-opacity="0.24" stroke-dasharray="4 4"/>'
         )
         parts.append(
             f'  <text x="448" y="136" class="mono" font-size="11.5" '
-            f'fill="{PALETTE["orange"]}">-- STATUS: {("EMPTY" if synced else "STANDBY")}</text>'
+            f'fill="{PALETTE["amber"]}">-- STATUS: {("EMPTY" if synced else "STANDBY")}</text>'
         )
         parts.append(
             f'  <text x="448" y="158" class="mono" font-size="10.5" fill="{PALETTE["muted"]}">{esc(msg)}</text>'
@@ -707,7 +722,7 @@ def render_stats_svg(username: str, metrics: dict, profile: dict) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate Tokyo Night Neovim dashboard and telemetry SVGs.")
+    parser = argparse.ArgumentParser(description="Generate Noir Ember Neovim dashboard and telemetry SVGs.")
     parser.add_argument(
         "--user",
         default=os.environ.get("GITHUB_REPOSITORY_OWNER", "eshwarchandrams07-dev"),
